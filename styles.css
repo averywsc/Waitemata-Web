@@ -25,6 +25,28 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #1E6B69 #EEF2F1;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EEF2F1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E6B69;
+  border-radius: 999px;
+  border: 2px solid #EEF2F1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #162B3A;
 }
 
 body {
@@ -216,10 +238,11 @@ img {
 /* Hero Section with Full-Bleed Real Auckland Skyline Background */
 .hero {
   position: relative;
-  min-height: 84vh;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 9.5rem 0 6.5rem;
+  padding: 7.5rem 0 4.5rem;
   background: var(--harbour);
   overflow: hidden;
   color: #FFFFFF;
@@ -240,7 +263,7 @@ img {
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 33, 46, 0.7) 0%, rgba(16, 33, 46, 0.82) 100%);
+  background: linear-gradient(180deg, rgba(16, 33, 46, 0.68) 0%, rgba(16, 33, 46, 0.78) 78%, #162B3A 100%);
   z-index: 1;
 }
 
