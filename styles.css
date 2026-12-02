@@ -25,6 +25,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: #1E6B69 #EEF2F1;
 }
@@ -1123,8 +1124,7 @@ img {
 
 /* Responsive */
 @media (max-width: 1020px) {
-  .stats-grid,
-  .projects-grid {
+  .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .stage-frames,
@@ -1141,36 +1141,237 @@ img {
 }
 
 @media (max-width: 720px) {
-  .hero {
-    padding-top: 7.5rem;
+  .container {
+    width: 92%;
   }
-  .stats-grid,
-  .projects-grid,
-  .photo-stack,
-  .feature-pills {
-    grid-template-columns: 1fr;
+
+  .nav-wrap {
+    top: 10px;
+    padding: 0 0.75rem;
   }
+
   .nav-toggle {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
   }
+
   .nav-pill {
-    border-radius: 22px;
+    border-radius: 20px;
     flex-wrap: wrap;
+    padding: 0.55rem 0.75rem 0.55rem 1.1rem;
+    gap: 0.75rem;
   }
+
   .nav-links {
     display: none;
     width: 100%;
     flex-direction: column;
     align-items: stretch;
-    padding: 0.75rem 0.25rem 0.5rem;
+    padding: 0.5rem 0.15rem 0.35rem;
+    gap: 0.35rem;
   }
+
   .nav-links.open {
     display: flex;
   }
-  .contact-stage {
-    padding: 2.25rem;
+
+  .nav-links a:not(.btn) {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.96rem;
+    border-radius: 12px;
   }
+
+  .nav-links .btn {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .hero {
+    min-height: 100svh;
+    padding: 6.5rem 0 3.25rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 8.8vw, 2.8rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero-lead {
+    font-size: 0.98rem;
+    margin-bottom: 1.65rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-tags {
+    margin-top: 1.75rem;
+    gap: 0.4rem;
+  }
+
+  .hero-tags span {
+    font-size: 0.74rem;
+    padding: 0.36rem 0.75rem;
+  }
+
+  .section,
+  .harbour-section {
+    padding: 3.75rem 0;
+  }
+
+  .section-head {
+    margin-bottom: 2rem;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.7rem, 7vw, 2.2rem);
+  }
+
+  .section-head p {
+    font-size: 0.95rem;
+  }
+
+  .stats-grid,
+  .photo-stack,
+  .feature-pills {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 1.5rem;
+  }
+
+  .any-site-box {
+    padding: 1.5rem;
+    gap: 1.35rem;
+    margin-bottom: 2.5rem;
+    border-radius: 20px;
+  }
+
+  .site-types span {
+    font-size: 0.8rem;
+    padding: 0.45rem 0.85rem;
+  }
+
+  /* Bulletproof 2x2 mobile segmented demo tabs */
+  .showcase-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    border-radius: 16px;
+    padding: 0.35rem;
+    gap: 0.35rem;
+  }
+
+  .seg-indicator {
+    display: none;
+  }
+
+  .seg-btn {
+    padding: 0.7rem 0.6rem;
+    font-size: 0.84rem;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .seg-btn.active {
+    background: var(--harbour);
+    color: #FFFFFF;
+  }
+
+  #openFullDemoBtn {
+    width: 100%;
+    padding: 0.78rem 1rem;
+  }
+
+  .stage-shell {
+    padding: 0.75rem;
+    border-radius: 20px;
+  }
+
+  .stage-topbar {
+    padding: 0.25rem 0.35rem 0.75rem;
+    gap: 0.5rem;
+  }
+
   .desktop-viewport {
-    height: 440px;
+    height: 500px;
+    border-radius: 14px;
+  }
+
+  .stage-caption {
+    padding: 0.9rem 0.35rem 0.2rem;
+    font-size: 0.86rem;
+  }
+
+  .photo-tile.tall img,
+  .photo-tile.short img {
+    height: 240px;
+  }
+
+  .sale-banner {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+
+  .sale-banner .btn {
+    width: 100%;
+  }
+
+  .tier-card {
+    padding: 1.65rem;
+    border-radius: 20px;
+  }
+
+  .tier-card .btn {
+    width: 100%;
+  }
+
+  .faq-grid {
+    gap: 1.75rem;
+  }
+
+  .faq-q {
+    padding: 1.15rem 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .faq-inner p {
+    padding: 0 1.2rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .contact-stage {
+    padding: 1.75rem;
+    gap: 1.75rem;
+    border-radius: 20px;
+  }
+
+  .contact-stage .btn {
+    width: 100%;
+  }
+
+  .contact-card {
+    padding: 1.4rem;
+  }
+
+  .footer {
+    padding: 2rem 0 2.5rem;
   }
 }
