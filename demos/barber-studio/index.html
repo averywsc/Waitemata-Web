@@ -3,185 +3,221 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Waitematā Cuts Co. | Auckland Barbershop Demo</title>
+  <title>Waitematā Cuts Co. | Auckland Barbershop and Grooming</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F6F3EE;
-      --stone: #EAE4DA;
-      --charcoal: #1B1917;
-      --amber: #A15C1C;
-      --muted: #5C5751;
+      --bg: #0A0A0B;
+      --panel: #141417;
+      --panel-hover: #1D1D22;
+      --bone: #F4F0E8;
+      --brass: #D4A359;
+      --muted: #9A9893;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'DM Sans', sans-serif; color: var(--charcoal); background: var(--cream); line-height: 1.6; }
-    h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; margin-top: 0; line-height: 1.08; }
-    h3 { font-family: 'DM Sans', sans-serif; font-weight: 600; margin-top: 0; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'DM Sans', sans-serif; color: var(--bone); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: 'Syne', sans-serif; margin-top: 0; letter-spacing: -0.03em; line-height: 1.02; }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1040px, 90%); margin: 0 auto; }
+    .container { width: min(1060px, 90%); margin: 0 auto; }
 
-    .demo-bar { background: #14181C; color: #D6D3CD; font-size: 0.84rem; padding: 0.65rem 1rem; display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; align-items: center; }
-    .demo-bar a { color: #FFFFFF; font-weight: 600; text-decoration: underline; }
+    .demo-bar { background: #18181B; color: #CBD5E1; font-size: 0.82rem; padding: 0.6rem 1rem; display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; }
+    .demo-bar a { color: #fff; font-weight: 600; text-decoration: underline; }
+    body.in-iframe .demo-bar { display: none; }
 
-    header { background: rgba(246, 243, 238, 0.94); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; gap: 1rem; flex-wrap: wrap; }
-    .brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.65rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.72rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; }
-    .btn-dark { background: var(--charcoal); color: #fff; }
-    .btn-soft { background: var(--stone); color: var(--charcoal); }
+    /* Minimal High-Fashion Monochrome Header */
+    header { padding: 1.3rem 0; background: rgba(10,10,11,0.92); backdrop-filter: blur(14px); position: sticky; top: 0; z-index: 25; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.72rem 1.4rem; border-radius: 999px; font-weight: 700; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; border: none; transition: transform 0.25s var(--ease), background 0.2s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-brass { background: var(--brass); color: #0A0A0B; }
+    .btn-bone { background: var(--bone); color: #0A0A0B; }
+    .btn-ghost { background: var(--panel); color: var(--bone); }
 
-    .hero { padding: 3.5rem 0 4.5rem; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3rem; align-items: center; }
-    .kicker { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.11em; color: var(--amber); margin-bottom: 0.9rem; }
-    .hero h1 { font-size: clamp(2.9rem, 5.4vw, 4.5rem); margin-bottom: 1.1rem; }
-    .hero p { color: var(--muted); font-size: 1.04rem; margin: 0 0 1.75rem; }
+    /* Centered Bold Editorial Hero */
+    .hero { padding: 4.5rem 0 3.5rem; text-align: center; }
+    .eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; color: var(--brass); margin-bottom: 1.25rem; }
+    .hero h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); text-transform: uppercase; margin-bottom: 1.2rem; }
+    .hero p { color: var(--muted); max-width: 50ch; margin: 0 auto 2rem; font-size: 1.02rem; }
 
-    .shop-placeholder {
-      background: var(--charcoal);
-      color: #E7E5E4;
-      border-radius: 20px;
-      height: 360px;
-      padding: 2rem;
+    /* 3-Column Lookbook Photo Strip */
+    .lookbook { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+    .look-card { position: relative; background: var(--panel); border-radius: 14px; height: 270px; overflow: hidden; text-align: left; }
+    .look-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s var(--ease); }
+    .look-card:hover img { transform: scale(1.05); }
+    .look-overlay { position: absolute; inset: auto 0 0 0; padding: 1.5rem 1.25rem 1.15rem; background: linear-gradient(180deg, rgba(10,10,11,0) 0%, rgba(10,10,11,0.88) 100%); }
+    .look-overlay span { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--brass); display: block; margin-bottom: 0.15rem; }
+    .look-overlay strong { font-family: 'Syne', sans-serif; font-size: 1.12rem; display: block; color: var(--bone); }
+
+    /* Interactive Chair Booking Widget */
+    section { padding: 4rem 0; }
+    .picker-shell { background: var(--panel); border-radius: 22px; padding: 2.5rem; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: start; }
+    .picker-shell h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .step-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--brass); margin: 1.5rem 0 0.75rem; }
+
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .choice-btn {
+      background: #1C1C20;
+      color: var(--bone);
+      border: none;
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .slot-pill { align-self: flex-start; background: rgba(255,255,255,0.1); color: #fff; font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.35rem 0.8rem; border-radius: 999px; }
-    .slot-center { text-align: center; }
-    .slot-center strong { display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 2rem; font-weight: 400; color: #fff; margin-bottom: 0.3rem; }
-    .slot-center span { font-size: 0.86rem; color: #A8A29E; }
+    .choice-btn:hover { background: #26262C; }
+    .choice-btn.active { background: var(--bone); color: #0A0A0B; }
+    .choice-btn strong { font-size: 0.92rem; }
+    .choice-btn span { font-weight: 700; font-size: 0.88rem; color: var(--brass); }
+    .choice-btn.active span { color: #0A0A0B; }
 
-    section { padding: 4.5rem 0; }
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-    .cut-card { background: #fff; border-radius: 16px; padding: 1.5rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-    .cut-card p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem; }
-    .price { font-weight: 700; color: var(--amber); font-size: 1.15rem; white-space: nowrap; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .slot-btn { background: #1C1C20; color: var(--bone); border: none; border-radius: 999px; padding: 0.55rem 1.05rem; font-family: inherit; font-weight: 600; font-size: 0.84rem; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+    .slot-btn.active { background: var(--brass); color: #0A0A0B; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    .info-card { background: #fff; border-radius: 16px; padding: 2rem; }
-    .modal-msg { margin-top: 1.25rem; padding: 1rem 1.2rem; background: #EFE6D8; color: var(--charcoal); border-radius: 12px; font-weight: 600; font-size: 0.92rem; display: none; }
+    .summary-card { background: #0D0D0F; border-radius: 16px; padding: 1.85rem; display: grid; gap: 1rem; }
+    .sum-row label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.2rem; }
+    .sum-row strong { font-size: 1.02rem; }
+    .confirm-msg { font-size: 0.86rem; color: var(--brass); font-weight: 600; min-height: 1.2em; }
 
-    footer { background: var(--charcoal); color: #A8A29E; padding: 2.2rem 0; text-align: center; font-size: 0.88rem; }
-    footer a { color: #fff; font-weight: 600; text-decoration: underline; }
-    @media (max-width: 820px) { .hero-grid, .menu-grid, .grid-2 { grid-template-columns: 1fr; } }
+    /* Hours & Shop Info */
+    .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .shop-box { background: var(--panel); border-radius: 18px; padding: 1.85rem; }
+    .shop-box h3 { font-size: 1.2rem; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .shop-box p { color: var(--muted); margin: 0; font-size: 0.92rem; }
+
+    footer { padding: 2.25rem 0; text-align: center; color: var(--muted); font-size: 0.84rem; }
+    footer a { color: var(--bone); font-weight: 600; text-decoration: underline; }
+    @media (max-width: 820px) { .lookbook, .picker-shell, .choice-grid, .shop-grid { grid-template-columns: 1fr; } .picker-shell { padding: 1.75rem; } }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span>Waitematā Web Demo: Auckland Barbershop and Booking Storefront</span>
-    <a href="../../index.html#work">Back to Waitematā Web</a>
+    <span>Waitematā Web Demo: Monochrome Auckland Barbershop</span>
+    <a href="../../index.html#demos">Back to Waitematā Web</a>
   </div>
 
   <header>
     <div class="container nav">
-      <div class="brand">Waitematā Cuts Co.</div>
-      <div style="display:flex; gap:0.65rem;">
-        <a href="#menu" class="btn btn-soft">Prices</a>
-        <button class="btn btn-dark" id="bookBtnTop" type="button">Book a chair</button>
+      <div class="brand">Waitematā Cuts</div>
+      <div style="display:flex; gap:0.6rem;">
+        <a href="#book" class="btn btn-brass">Book a chair</a>
       </div>
     </div>
   </header>
 
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="kicker">Local Auckland Barbershop</div>
-        <h1>Sharp fades, classic cuts and zero rush.</h1>
-        <p>Neighbourhood barbershop offering skin fades, scissor cuts, and hot towel beard trims across Central and West Auckland. Book online in 30 seconds.</p>
-        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <button class="btn btn-dark" id="bookBtnHero" type="button">Book online via Fresha or Setmore</button>
-          <a href="#visit" class="btn btn-soft">Hours and location</a>
-        </div>
-      </div>
-      <div class="shop-placeholder">
-        <span class="slot-pill">Shop Photo Placeholder</span>
-        <div class="slot-center">
-          <strong>Your chairs, mirrors and cuts</strong>
-          <span>We drop in real photos from your Instagram or shop here</span>
-        </div>
-        <span style="font-size:0.82rem; color:#A8A29E;">Walk ins welcome, online bookings recommended on weekends</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="menu" style="background:var(--stone);">
     <div class="container">
-      <h2 style="font-size:clamp(2.2rem, 4vw, 3.1rem); margin-bottom:0.5rem;">Service menu</h2>
-      <p style="color:var(--muted); margin:0 0 2rem;">Clear NZD pricing. Every cut finishes with a clean neck shave and style.</p>
+      <div class="eyebrow">Avondale / Mount Eden / Onehunga</div>
+      <h1>Sharp fades.<br />Zero rush.</h1>
+      <p>Independent Auckland grooming studio specialising in skin fades, scissor work, and hot towel shaves. Pick your cut and barber below.</p>
+      <a href="#book" class="btn btn-bone">Reserve a chair</a>
 
-      <div class="menu-grid">
-        <div class="cut-card">
-          <div>
-            <h3>Skin Fade or Taper Fade</h3>
-            <p>Zero fade, razor finish, scissor work on top, and styling.</p>
-          </div>
-          <div class="price">$45</div>
-        </div>
-        <div class="cut-card">
-          <div>
-            <h3>Classic Haircut</h3>
-            <p>Clipper back and sides with scissor trim on top.</p>
-          </div>
-          <div class="price">$38</div>
-        </div>
-        <div class="cut-card">
-          <div>
-            <h3>Cut and Beard Combo</h3>
-            <p>Full haircut plus beard shape up, line up, and hot towel.</p>
-          </div>
-          <div class="price">$65</div>
-        </div>
-        <div class="cut-card">
-          <div>
-            <h3>Beard Shape and Line Up</h3>
-            <p>Precision trim, razor edge, and nourishing beard oil.</p>
-          </div>
-          <div class="price">$28</div>
-        </div>
-      </div>
-      <div class="modal-msg" id="bookingNote">
-        Demo mode: This button links straight into your existing Fresha, Setmore, or Timely booking calendar.
+      <div class="lookbook">
+        <div class="look-card"><img src="../../assets/barber-1.jpg" alt="Precision straight razor skin fade" /><div class="look-overlay"><span>01 / Fades</span><strong>Razor Skin Fade</strong></div></div>
+        <div class="look-card"><img src="../../assets/barber-2.jpg" alt="Warm brick and leather barbershop chairs" /><div class="look-overlay"><span>02 / The Studio</span><strong>Three Chairs, Zero Rush</strong></div></div>
+        <div class="look-card"><img src="../../assets/barber-3.jpg" alt="Beard trim and scissor shaping" /><div class="look-overlay"><span>03 / Grooming</span><strong>Scissor Cut and Beard</strong></div></div>
       </div>
     </div>
   </section>
 
-  <section id="visit">
-    <div class="container grid-2">
-      <div class="info-card">
-        <h3>Opening hours</h3>
-        <p style="color:var(--muted); margin:0;">
-          Tuesday and Wednesday: 9:00am to 6:00pm<br />
-          Thursday and Friday: 9:00am to 7:30pm<br />
-          Saturday: 8:30am to 4:30pm<br />
-          Sunday and Monday: Closed
-        </p>
-      </div>
-      <div class="info-card">
-        <h3>Find the shop</h3>
-        <p style="color:var(--muted); margin:0 0 1.25rem;">
-          Avondale, Mount Eden and Onehunga, Auckland<br />
-          Free street parking outside. EFTPOS and PayWave accepted.
-        </p>
-        <button class="btn btn-dark" id="bookBtnBottom" type="button">Reserve your spot</button>
-      </div>
-    </div>
-  </section>
-
-  <footer>
+  <section id="book" style="padding-top:1rem;">
     <div class="container">
-      Waitematā Cuts Co. Demo Site, designed by <a href="../../index.html">Waitematā Web</a> in Auckland
+      <div class="picker-shell">
+        <div>
+          <h2>Pick your chair</h2>
+          <p style="color:var(--muted); margin:0; font-size:0.94rem;">Interactive preview of how your site connects straight into Fresha or Setmore.</p>
+
+          <div class="step-label">1. Select service</div>
+          <div class="choice-grid" id="cutChoices">
+            <button type="button" class="choice-btn active" data-cut="Skin Fade ($45)"><strong>Skin Fade</strong><span>$45</span></button>
+            <button type="button" class="choice-btn" data-cut="Classic Haircut ($38)"><strong>Classic Cut</strong><span>$38</span></button>
+            <button type="button" class="choice-btn" data-cut="Cut and Beard ($65)"><strong>Cut and Beard</strong><span>$65</span></button>
+            <button type="button" class="choice-btn" data-cut="Beard Line Up ($28)"><strong>Beard Line Up</strong><span>$28</span></button>
+          </div>
+
+          <div class="step-label">2. Select barber</div>
+          <div class="pill-row" id="barberChoices">
+            <button type="button" class="slot-btn active" data-barber="Hemi">Hemi</button>
+            <button type="button" class="slot-btn" data-barber="Liam">Liam</button>
+            <button type="button" class="slot-btn" data-barber="Sam">Sam</button>
+            <button type="button" class="slot-btn" data-barber="First Available">Any Barber</button>
+          </div>
+
+          <div class="step-label">3. Select time</div>
+          <div class="pill-row" id="timeChoices">
+            <button type="button" class="slot-btn active" data-time="Today 2:30pm">Today 2:30pm</button>
+            <button type="button" class="slot-btn" data-time="Today 4:15pm">Today 4:15pm</button>
+            <button type="button" class="slot-btn" data-time="Tomorrow 10:00am">Tomorrow 10:00am</button>
+            <button type="button" class="slot-btn" data-time="Tomorrow 1:30pm">Tomorrow 1:30pm</button>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="eyebrow" style="margin:0;">Booking Summary</div>
+          <div class="sum-row"><label>Service</label><strong id="sumCut">Skin Fade ($45)</strong></div>
+          <div class="sum-row"><label>Barber</label><strong id="sumBarber">Hemi</strong></div>
+          <div class="sum-row"><label>Selected Slot</label><strong id="sumTime">Today 2:30pm</strong></div>
+          <button type="button" class="btn btn-brass" id="confirmChairBtn">Continue to Fresha / Setmore</button>
+          <div class="confirm-msg" id="chairMsg"></div>
+        </div>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <section style="padding-top:1rem;">
+    <div class="container shop-grid">
+      <div class="shop-box">
+        <h3>Hours</h3>
+        <p>Tue and Wed: 9:00am to 6:00pm<br />Thu and Fri: 9:00am to 7:30pm (Late nights)<br />Saturday: 8:30am to 4:30pm<br />Sun and Mon: Closed</p>
+      </div>
+      <div class="shop-box">
+        <h3>Visit the shop</h3>
+        <p>Avondale, Mount Eden and Onehunga, Auckland. Free street parking right outside, PayWave and EFTPOS accepted.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="container">Waitematā Cuts Co. Demo built by <a href="../../index.html">Waitematā Web</a></div></footer>
 
   <script>
-    const note = document.getElementById('bookingNote');
-    ['bookBtnTop', 'bookBtnHero', 'bookBtnBottom'].forEach((id) => {
-      document.getElementById(id).addEventListener('click', () => {
-        note.style.display = 'block';
-        note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (window.self !== window.top) document.body.classList.add('in-iframe');
+
+    document.querySelectorAll('#cutChoices .choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cutChoices .choice-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('sumCut').textContent = btn.dataset.cut;
       });
+    });
+
+    document.querySelectorAll('#barberChoices .slot-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#barberChoices .slot-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('sumBarber').textContent = btn.dataset.barber;
+      });
+    });
+
+    document.querySelectorAll('#timeChoices .slot-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#timeChoices .slot-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('sumTime').textContent = btn.dataset.time;
+      });
+    });
+
+    document.getElementById('confirmChairBtn').addEventListener('click', () => {
+      document.getElementById('chairMsg').textContent = 'Demo mode: Opens your live Fresha or Setmore calendar to lock in this slot.';
     });
   </script>
 </body>

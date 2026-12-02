@@ -3,342 +3,316 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Waitematā Web | Local Websites for Auckland Businesses</title>
-  <meta name="description" content="Waitematā Web designs fast, mobile friendly websites and digital restaurant menus for local Auckland businesses. Free preview before you pay, starting from $450 NZD." />
+  <title>Waitematā Web | Welcoming, Custom Websites for Auckland Businesses</title>
+  <meta name="description" content="Waitematā Web is run by a local Auckland student building custom websites and interactive menus for any local business. 20% off Christmas sale this December." />
   <link rel="icon" type="image/png" href="assets/waitemata-web-logo-email.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="header">
-    <div class="container nav-inner">
-      <a href="#" class="brand" aria-label="Waitematā Web Home">
-        <img src="assets/waitemata-web-logo-email.png" alt="Waitematā Web logo" class="brand-mark" />
-        <span class="brand-name">Waitematā Web</span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Floating Glass Pill Navigation -->
+  <div class="nav-wrap">
+    <header class="nav-pill" id="navPill">
+      <a href="#" class="brand-name" aria-label="Waitematā Web Home">Waitematā Web</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false">Menu</button>
       <nav class="nav-links" id="navLinks">
-        <a href="#hospitality">Menus</a>
-        <a href="#work">Demos</a>
+        <a href="#demos">Live Demos</a>
+        <a href="#menus">Menus</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
-        <a href="#contact" class="btn btn-dark btn-sm">Free preview</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Free preview</a>
       </nav>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main>
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="hero-top">
-          <div>
-            <div class="kicker">Auckland Web Studio</div>
-            <h1>Websites built for local Auckland businesses.</h1>
+        <div class="hero-center">
+          <div class="section-kicker reveal">Auckland Web Design Studio</div>
+          <h1 class="reveal delay-1">Friendly, custom websites built for any Auckland business.</h1>
+          <p class="hero-lead reveal delay-2">
+            Whether you need an interactive restaurant menu, a sharp trade or workshop site, a retail shop, a portfolio, or a custom web app, we design it from scratch and send you a working preview before you spend a dollar.
+          </p>
+          <div class="hero-actions reveal delay-3">
+            <a href="#contact" class="btn btn-primary">Request a free preview</a>
+            <a href="#demos" class="btn btn-soft">Try live demos</a>
           </div>
-          <div class="hero-side">
-            <p>We design clean, fast websites and interactive mobile menus for restaurants, cafes, tradies, mechanics, and barbers across Tāmaki Makaurau. You see a live working preview of your site before spending a dollar.</p>
-            <div class="hero-actions">
-              <a href="#contact" class="btn btn-dark">Request a free preview</a>
-              <a href="#work" class="btn btn-soft">Explore live demos</a>
+        </div>
+
+        <div class="hero-stage reveal delay-2">
+          <img src="assets/hero-studio.jpg" alt="Auckland creative studio desk overlooking Waitematā Harbour" id="heroParallaxImg" />
+          <div class="hero-stage-overlay">
+            <div class="stage-note">
+              <strong>Local Auckland studio, honest pricing</strong>
+              <span>Custom sites built around your business, with .co.nz domain setup sorted</span>
             </div>
-          </div>
-        </div>
-
-        <div class="hero-photo-wrap">
-          <img src="assets/hero-studio.jpg" alt="Sunlit Auckland design desk overlooking Waitematā Harbour with a laptop" class="hero-photo" />
-        </div>
-
-        <div class="hero-caption-row">
-          <div class="caption-item">
-            <strong>Try before you pay</strong>
-            <span>We build a tailored homepage preview for your business first, with zero obligation.</span>
-          </div>
-          <div class="caption-item">
-            <strong>Domain and setup sorted</strong>
-            <span>We register, connect, and renew your .co.nz domain so you never touch tech settings.</span>
-          </div>
-          <div class="caption-item">
-            <strong>Live in under a week</strong>
-            <span>Fast, phone friendly pages built to turn Auckland Google searches into calls and bookings.</span>
+            <div class="stage-chips">
+              <span>Hospitality</span>
+              <span>Trades</span>
+              <span>Retail and Shops</span>
+              <span>Portfolios</span>
+              <span>Custom Web Apps</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Research Stats -->
-    <section class="stats-section" id="why-it-matters">
+    <!-- Research Stats Band -->
+    <section class="harbour-section" id="stats">
       <div class="container">
-        <div class="stats-intro">
-          <h2>A good website pays for itself quickly.</h2>
-          <p>Most Aucklanders check your business on their phone before ever stepping inside or picking up the phone. Here is what consumer research shows happens when they look you up.</p>
+        <div class="section-head reveal">
+          <div class="section-kicker">Why It Pays Off</div>
+          <h2>People check your site before they ever walk in.</h2>
+          <p>Real consumer research shows how strongly a clean mobile website and menu influence whether locals choose you or scroll past to a competitor.</p>
         </div>
+
         <div class="stats-grid">
-          <div class="stat-tile">
-            <div class="stat-figure">77%</div>
+          <article class="stat-card reveal">
+            <div class="stat-value" data-count="77" data-suffix="%">0%</div>
             <h3>Check menus online first</h3>
-            <p>Over three quarters of diners visit a restaurant website to browse the menu before choosing to dine in or grab takeaway.</p>
-            <span class="stat-source">MGH Restaurant Study</span>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-figure">70%</div>
+            <p>Over three quarters of diners open a restaurant website and look at the menu before choosing to dine in or grab takeaway.</p>
+            <span class="stat-meta">MGH Restaurant Study</span>
+          </article>
+
+          <article class="stat-card reveal delay-1">
+            <div class="stat-value" data-count="70" data-suffix="%">0%</div>
             <h3>Leave outdated sites</h3>
-            <p>Up to seven in ten customers say a clunky, slow, or outdated website has put them off visiting or ordering from a business.</p>
-            <span class="stat-source">MGH Consumer Survey</span>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-figure">85%</div>
-            <h3>Look for instant hours</h3>
-            <p>Most local searchers rely on immediately visible opening hours and contact info to decide whether they trust a local business.</p>
-            <span class="stat-source">BrightLocal Research</span>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-figure">50%</div>
-            <h3>Click after reading reviews</h3>
-            <p>Half of consumers head straight to your website right after reading a good Google review to check services, prices, or menus.</p>
-            <span class="stat-source">BrightLocal Survey</span>
-          </div>
+            <p>Up to seven in ten consumers say a slow, clunky, or hard to read website has discouraged them from visiting or ordering.</p>
+            <span class="stat-meta">MGH Consumer Survey</span>
+          </article>
+
+          <article class="stat-card reveal delay-2">
+            <div class="stat-value" data-count="85" data-suffix="%">0%</div>
+            <h3>Need instant hours</h3>
+            <p>Most local searchers rely on immediately visible contact details and opening hours to decide whether to trust a business.</p>
+            <span class="stat-meta">BrightLocal Research</span>
+          </article>
+
+          <article class="stat-card reveal delay-3">
+            <div class="stat-value" data-count="50" data-suffix="%">0%</div>
+            <h3>Click right after reviews</h3>
+            <p>Half of consumers visit your website straight after reading a good Google review to check menus, services, and prices.</p>
+            <span class="stat-meta">BrightLocal Local Survey</span>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Hospitality Menu Spotlight -->
-    <section class="section" id="hospitality">
-      <div class="container hosp-split">
-        <div class="hosp-photo-wrap">
-          <img src="assets/menu-pork-belly.jpg" alt="Crispy glazed pork belly dish photographed for an Auckland restaurant menu website" />
-        </div>
-        <div class="hosp-copy">
-          <div class="kicker">For Restaurants, Cafes and Takeaways</div>
-          <h2>Put your full menu online without blurry PDFs.</h2>
-          <p>Nobody enjoys pinching and zooming a crooked photo of a paper menu on Facebook. We turn your dishes into a clean, easy to read mobile menu with photos, dietary labels, clear NZD prices, and direct links to call for takeaway or book a table.</p>
-          <ul class="hosp-points">
-            <li>Tabbed Brunch, Dinner and Drinks</li>
-            <li>Dish photos and clean photo slots</li>
-            <li>GF, DF and V dietary labels</li>
-            <li>Fast menu and price updates</li>
-          </ul>
-          <a href="demos/restaurant-cafe/index.html" class="btn btn-accent">View the restaurant menu demo</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Demos and Live Projects -->
-    <section class="section section-linen" id="work">
+    <!-- Any Type of Site + Interactive Live Demo Stage -->
+    <section class="section section-mist" id="demos">
       <div class="container">
-        <div class="section-head">
-          <div class="kicker">Selected Demos</div>
-          <h2>See how your business could look online.</h2>
-          <p>Every example below is a live interactive site built for Auckland local industries. We customise the layout, photography, menu, services, and suburbs specifically to your business.</p>
-        </div>
-
-        <div class="demos-grid">
-          <article class="demo-card">
-            <div class="demo-media">
-              <img src="assets/menu-snapper.jpg" alt="Pan seared New Zealand snapper dish for Kauri Kitchen restaurant demo" />
-            </div>
-            <div class="demo-info">
-              <div class="demo-cat">Restaurants and Cafes</div>
-              <h3>Kauri Kitchen and Eatery</h3>
-              <p>Interactive tabbed mobile menu with dish photography, placeholder slots for seasonal specials, dietary tags, clear opening hours, and table booking requests.</p>
-              <a href="demos/restaurant-cafe/index.html" class="btn btn-dark btn-sm">Open restaurant demo</a>
-            </div>
-          </article>
-
-          <article class="demo-card">
-            <div class="demo-media">
-              <div class="mockup-canvas auto">
-                <div class="mockup-browser">
-                  <div class="mockup-bar">
-                    <span>Onehunga Precision Auto</span>
-                    <span class="mockup-pill">Book WOF</span>
-                  </div>
-                  <div class="mockup-title">Honest WOF checks and servicing in Auckland.</div>
-                  <div class="mockup-tags">
-                    <span>WOF Inspections</span>
-                    <span>Full Service</span>
-                    <span>Brakes</span>
-                    <span>MTA Garage</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-info">
-              <div class="demo-cat">Mechanics and Workshops</div>
-              <h3>Onehunga Precision Auto</h3>
-              <p>Built for independent Auckland garages. Clear WOF and servicing breakdowns, workshop hours, tap to call buttons, and simple rego booking requests.</p>
-              <a href="demos/auto-mechanic/index.html" class="btn btn-dark btn-sm">Open mechanic demo</a>
-            </div>
-          </article>
-
-          <article class="demo-card">
-            <div class="demo-media">
-              <div class="mockup-canvas tradie">
-                <div class="mockup-browser">
-                  <div class="mockup-bar">
-                    <span>Harbourside Plumbing</span>
-                    <span class="mockup-pill">Call 24/7</span>
-                  </div>
-                  <div class="mockup-title">Fast plumbing and hot water repairs across Auckland.</div>
-                  <div class="mockup-tags">
-                    <span>Hot Water</span>
-                    <span>Leaks</span>
-                    <span>Gasfitting</span>
-                    <span>Free Quote</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-info">
-              <div class="demo-cat">Tradies and Home Services</div>
-              <h3>Harbourside Plumbing and Gas</h3>
-              <p>Made for plumbers, electricians, builders, and landscapers. Suburb coverage list, fast mobile callback form, and customer reviews right up front.</p>
-              <a href="demos/tradie-plumbing/index.html" class="btn btn-dark btn-sm">Open tradie demo</a>
-            </div>
-          </article>
-
-          <article class="demo-card">
-            <div class="demo-media">
-              <div class="mockup-canvas barber">
-                <div class="mockup-browser">
-                  <div class="mockup-bar">
-                    <span>Waitematā Cuts Co.</span>
-                    <span class="mockup-pill">Book a chair</span>
-                  </div>
-                  <div class="mockup-title">Sharp fades, classic cuts, neighbourhood service.</div>
-                  <div class="mockup-tags">
-                    <span>Skin Fade $45</span>
-                    <span>Classic Cut $38</span>
-                    <span>Beard Trim</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-info">
-              <div class="demo-cat">Barbers and Salons</div>
-              <h3>Waitematā Cuts Co.</h3>
-              <p>Upgrades a bare Fresha or Setmore link into a full branded storefront with cut prices, opening hours, shop location, and direct online booking buttons.</p>
-              <a href="demos/barber-studio/index.html" class="btn btn-dark btn-sm">Open barber demo</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="live-work">
-          <div class="live-work-head">
-            <h3>Other live web projects built by Avery</h3>
-            <p>Real deployed sites and web tools currently running online.</p>
+        <div class="any-site-box reveal">
+          <div>
+            <div class="section-kicker">Built Around Your Business</div>
+            <h3>We build any type of website you need.</h3>
+            <p>Every project is crafted around your actual business, customers, and look. From simple one page sites to multi page shops, interactive menus, booking portals, and custom browser tools, tell us what you have in mind and we will mock it up for free.</p>
           </div>
-          <div class="grid-4">
-            <a href="https://averybeuth.xyz/" target="_blank" rel="noopener noreferrer" class="live-tile">
+          <div class="site-types">
+            <span>Restaurants and Cafes</span>
+            <span>Takeaways and Bakeries</span>
+            <span>Tradies and Builders</span>
+            <span>Auto Mechanics</span>
+            <span>Barbers and Salons</span>
+            <span>Gyms and Trainers</span>
+            <span>Clinics and Physios</span>
+            <span>Retail and Online Stores</span>
+            <span>Creative Portfolios</span>
+            <span>Events and Clubs</span>
+            <span>Startups and Landing Pages</span>
+            <span>Custom Web Apps</span>
+          </div>
+        </div>
+
+        <div class="section-head reveal">
+          <div class="section-kicker">Distinct Live Demos</div>
+          <h2>Four completely different styles, all interactive.</h2>
+          <p>Switch tabs to scroll and test four unique Auckland demos side by side on desktop and mobile. Every demo has its own layout, photography, and custom interactive feature.</p>
+        </div>
+
+        <div class="showcase-controls reveal">
+          <div class="segmented" id="demoTabs" role="tablist">
+            <div class="seg-indicator" id="segIndicator"></div>
+            <button class="seg-btn active" type="button" data-url="demos/restaurant-cafe/index.html" data-domain="kaurikitchen.co.nz" data-title="Kauri Kitchen" data-desc="Warm editorial hospitality site with dish photos, dietary filters, photo placeholders, and table bookings.">Restaurant Menu</button>
+            <button class="seg-btn" type="button" data-url="demos/auto-mechanic/index.html" data-domain="onehungaprecisionauto.co.nz" data-title="Onehunga Precision Auto" data-desc="Technical garage site with real workshop photography, live WOF and service estimator, and rego booking.">Auto Mechanic</button>
+            <button class="seg-btn" type="button" data-url="demos/tradie-plumbing/index.html" data-domain="harboursideplumbing.co.nz" data-title="Harbourside Plumbing" data-desc="High trust Auckland residential tradie site with project photos, live suburb checker, and callback form.">Tradie Service</button>
+            <button class="seg-btn" type="button" data-url="demos/barber-studio/index.html" data-domain="waitematacuts.co.nz" data-title="Waitematā Cuts Co." data-desc="Moody monochrome grooming club with real barbershop photography and an interactive chair slot picker.">Barbershop</button>
+          </div>
+
+          <a href="demos/restaurant-cafe/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-harbour btn-sm" id="openFullDemoBtn">Open full demo</a>
+        </div>
+
+        <div class="stage-shell reveal delay-1">
+          <div class="stage-topbar">
+            <div class="stage-url" id="stageDomain">kaurikitchen.co.nz</div>
+            <div style="font-size:0.78rem; color:#B8C8D4; font-weight:600;">Live interactive preview</div>
+          </div>
+
+          <div class="stage-frames">
+            <div class="desktop-viewport">
+              <iframe id="desktopFrame" class="preview-iframe" src="demos/restaurant-cafe/index.html" title="Desktop live demo preview"></iframe>
+            </div>
+            <div class="mobile-viewport">
+              <div class="mobile-inner">
+                <iframe id="mobileFrame" class="preview-iframe" src="demos/restaurant-cafe/index.html" title="Mobile live demo preview"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-caption">
+            <div><strong id="stageTitle">Kauri Kitchen</strong><span id="stageDesc">Warm editorial hospitality site with dish photos, dietary filters, photo placeholders, and table bookings.</span></div>
+          </div>
+        </div>
+
+        <!-- Founder's Other Live Builds -->
+        <div style="margin-top:4rem;" class="reveal">
+          <div class="section-kicker">Live Projects by Avery</div>
+          <h3 style="font-size:1.45rem; font-weight:800; margin-bottom:0.4rem;">Other sites already live online</h3>
+          <p style="color:var(--muted); margin:0; font-size:0.96rem;">Real deployed web apps and custom domain builds you can visit right now.</p>
+          <div class="projects-grid">
+            <a href="https://averybeuth.xyz/" target="_blank" rel="noopener noreferrer" class="project-card">
               <strong>Avery Beuth</strong>
-              <span>Personal creative portfolio hosted on a custom domain.</span>
-              <small>averybeuth.xyz</small>
+              <p>Personal creative portfolio and code showcase on a custom domain.</p>
+              <span>averybeuth.xyz</span>
             </a>
-            <a href="https://totone.averybeuth.xyz/" target="_blank" rel="noopener noreferrer" class="live-tile">
+            <a href="https://totone.averybeuth.xyz/" target="_blank" rel="noopener noreferrer" class="project-card">
               <strong>Totone</strong>
-              <span>Custom interactive web app running on a subdomain.</span>
-              <small>totone.averybeuth.xyz</small>
+              <p>Custom interactive web experience deployed on a dedicated subdomain.</p>
+              <span>totone.averybeuth.xyz</span>
             </a>
-            <a href="https://averywsc.github.io/Study.Hub/" target="_blank" rel="noopener noreferrer" class="live-tile">
+            <a href="https://averywsc.github.io/Study.Hub/" target="_blank" rel="noopener noreferrer" class="project-card">
               <strong>Study.Hub</strong>
-              <span>Clean browser based study tool and dashboard.</span>
-              <small>Visit live site</small>
+              <p>Fast, clean browser based study dashboard and utility.</p>
+              <span>Open live build</span>
             </a>
-            <a href="https://averywsc.github.io/Daily12/" target="_blank" rel="noopener noreferrer" class="live-tile">
+            <a href="https://averywsc.github.io/Daily12/" target="_blank" rel="noopener noreferrer" class="project-card">
               <strong>Daily12</strong>
-              <span>Fast responsive daily web application.</span>
-              <small>Visit live site</small>
+              <p>Responsive daily web app built for instant speed on mobile.</p>
+              <span>Open live build</span>
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pricing -->
-    <section class="section" id="pricing">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Straightforward NZD Pricing</div>
-          <h2>One off build plus simple yearly domain care.</h2>
-          <p>We take care of registering and renewing your .co.nz domain so you do not have to juggle extra accounts or tech settings. No GST charged and no hidden retainers.</p>
+    <!-- Hospitality Menu Feature -->
+    <section class="section" id="menus">
+      <div class="container bento-hosp">
+        <div class="photo-stack reveal">
+          <div class="photo-tile tall">
+            <img src="assets/menu-pork-belly.jpg" alt="Crispy glazed pork belly dish photographed for Auckland restaurant menu" />
+            <div class="photo-tile-label">Crispy Pork Belly Bowl <span>$28</span></div>
+          </div>
+          <div class="photo-tile short">
+            <img src="assets/menu-snapper.jpg" alt="Pan seared New Zealand snapper dish" />
+            <div class="photo-tile-label">Market Snapper <span>$31</span></div>
+          </div>
         </div>
 
-        <div class="pricing-grid">
-          <div class="price-card">
-            <div class="price-label">Starter</div>
-            <h3>One Page Site</h3>
-            <div class="price-amount">$450</div>
-            <div class="price-domain">Once off, plus $30/year .co.nz domain</div>
-            <div class="price-sub">Great for cafes, takeaways, barbers, and sole traders.</div>
-            <ul class="price-list">
-              <li>Custom mobile friendly website</li>
-              <li>Interactive menu or service price list</li>
-              <li>Dish or business photo layout</li>
-              <li>Tap to call, Google Maps, and booking links</li>
-              <li>Full .co.nz domain setup and HTTPS security</li>
-            </ul>
-            <a href="#contact" class="btn btn-soft">Start with free preview</a>
+        <div class="reveal delay-1">
+          <div class="section-kicker">Restaurants, Cafes and Takeaways</div>
+          <h2 style="font-size:clamp(2.1rem, 3.8vw, 3.1rem); font-weight:800; margin-bottom:1rem;">Put your menu on phones properly.</h2>
+          <p style="color:var(--muted); font-size:1.03rem; margin:0;">
+            Replace blurry menu photos on Facebook and tiny pinch zoom PDFs with a fast, browsable menu that makes hungry locals order right away.
+          </p>
+          <div class="feature-pills">
+            <div class="feature-pill">
+              <strong>Dish photography slots</strong>
+              <span>Show off bestsellers with clean frames ready for new photos anytime.</span>
+            </div>
+            <div class="feature-pill">
+              <strong>Instant category tabs</strong>
+              <span>Brunch, Dinner, Takeaway, and Drinks organised cleanly on mobile.</span>
+            </div>
+            <div class="feature-pill">
+              <strong>Dietary filters built in</strong>
+              <span>Clear GF, DF, and V badges so groups can decide fast.</span>
+            </div>
+            <div class="feature-pill">
+              <strong>Direct phone or app links</strong>
+              <span>Connect takeaway calls, table bookings, or Uber Eats in one tap.</span>
+            </div>
+          </div>
+          <a href="demos/restaurant-cafe/index.html" class="btn btn-primary">Explore the full menu demo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing with Christmas Sale 20% Off -->
+    <section class="section section-mist" id="pricing">
+      <div class="container">
+        <div class="sale-banner reveal">
+          <div>
+            <strong>Christmas Sale: 20% Off Until New Year</strong>
+            <div>All website builds and monthly update plans are 20% off for December. The $30/year .co.nz domain fee stays at cost.</div>
+          </div>
+          <a href="#contact" class="btn btn-primary btn-sm">Claim 20% off preview</a>
+        </div>
+
+        <div class="pricing-top reveal">
+          <div class="section-head">
+            <div class="section-kicker">Transparent NZD Pricing</div>
+            <h2>Simple build fee. Domain handled for you.</h2>
+            <p>We register and manage your .co.nz domain so you never deal with DNS or tech renewals. No GST added and zero agency lock ins.</p>
           </div>
 
-          <div class="price-card featured">
-            <div class="price-label">Most Popular</div>
-            <h3>Full Business Site</h3>
-            <div class="price-amount">$850</div>
-            <div class="price-domain">Once off, plus $30/year .co.nz domain</div>
-            <div class="price-sub">Best for restaurants, workshops, builders, and trades.</div>
-            <ul class="price-list">
-              <li>Multi section or up to 5 custom pages</li>
-              <li>Full tabbed menu with photos and dietary tags</li>
-              <li>Working quote or table booking form</li>
-              <li>Auckland suburb SEO and Google Business link check</li>
-              <li>Two rounds of edits plus 30 days of free tweaks</li>
+          <div class="care-toggle" id="careToggle" role="switch" aria-checked="false" tabindex="0">
+            <span>Add $36/mo updates (was $45)</span>
+            <div class="switch-track"><div class="switch-thumb"></div></div>
+          </div>
+        </div>
+
+        <div class="pricing-bento">
+          <div class="tier-card reveal">
+            <div class="tier-head-row">
+              <div class="tier-tag">Starter One Pager</div>
+              <span class="off-badge">20% OFF</span>
+            </div>
+            <h3>Clean Local Site</h3>
+            <div class="price-row">
+              <div class="tier-price">$360</div>
+              <span class="was-price">$450</span>
+              <span style="font-size:0.95rem; font-weight:600; color:var(--muted);">NZD once</span>
+            </div>
+            <div class="tier-recurring" data-base="+ $30/year .co.nz domain sorted for you (at cost)" data-care="+ $36/month unlimited updates (was $45, domain included)">+ $30/year .co.nz domain sorted for you (at cost)</div>
+            <p class="tier-desc">Ideal for cafes, takeaways, barbers, portfolios, and sole traders who want a sharp mobile presence quickly.</p>
+            <ul class="tier-list">
+              <li>Custom responsive site built from your free preview</li>
+              <li>Interactive menu, portfolio, or service price list</li>
+              <li>Tap to call, opening hours, Google Maps, and booking links</li>
+              <li>Full .co.nz domain registration and HTTPS security setup</li>
+              <li>Fast zero cost hosting managed cleanly</li>
+            </ul>
+            <a href="#contact" class="btn btn-harbour">Start with free preview</a>
+          </div>
+
+          <div class="tier-card pro reveal delay-1">
+            <div class="tier-head-row">
+              <div class="tier-tag">Most Popular</div>
+              <span class="off-badge">20% OFF</span>
+            </div>
+            <h3>Full Custom Website</h3>
+            <div class="price-row">
+              <div class="tier-price">$680</div>
+              <span class="was-price">$850</span>
+              <span style="font-size:0.95rem; font-weight:600; color:var(--muted-light);">NZD once</span>
+            </div>
+            <div class="tier-recurring" data-base="+ $30/year .co.nz domain sorted for you (at cost)" data-care="+ $36/month unlimited updates (was $45, domain included)">+ $30/year .co.nz domain sorted for you (at cost)</div>
+            <p class="tier-desc">Built for restaurants, workshops, online stores, trades, clinics, or custom ideas needing multiple pages and interactive tools.</p>
+            <ul class="tier-list">
+              <li>Multi section or up to 5 tailored pages</li>
+              <li>Interactive menus, quote calculators, or custom features</li>
+              <li>Working enquiry, booking, or order request forms</li>
+              <li>Auckland suburb SEO plus Google Business Profile check</li>
+              <li>Two edit rounds plus 30 days of free tweaks after launch</li>
             </ul>
             <a href="#contact" class="btn btn-light">Request free preview</a>
-          </div>
-
-          <div class="price-card">
-            <div class="price-label">Optional Add On</div>
-            <h3>Monthly Updates</h3>
-            <div class="price-amount">$45</div>
-            <div class="price-domain">Per month, includes your $30/yr domain fee</div>
-            <div class="price-sub">Handy if your menu, prices, or photos change regularly.</div>
-            <ul class="price-list">
-              <li>Annual .co.nz domain renewal included</li>
-              <li>Unlimited text, menu, price, and hour changes</li>
-              <li>Swap dish or project photos anytime</li>
-              <li>Just email or text changes, done within 48 hours</li>
-              <li>Pause or cancel anytime with zero lock in</li>
-            </ul>
-            <a href="#contact" class="btn btn-soft">Ask about updates</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="section section-linen" id="process">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">How It Works</div>
-          <h2>From zero website to live in Auckland in three steps.</h2>
-        </div>
-        <div class="process-grid">
-          <div class="process-card">
-            <div class="process-step">01</div>
-            <h3>Free custom preview</h3>
-            <p>Send us your business name, suburb, or a quick photo of your menu. We build a working preview link within 48 hours so you can test it on your phone.</p>
-          </div>
-          <div class="process-card">
-            <div class="process-step">02</div>
-            <h3>Tailor every detail</h3>
-            <p>We add your real photos, prices, services, booking links, and opening hours, then polish everything until you are happy with the final result.</p>
-          </div>
-          <div class="process-card">
-            <div class="process-step">03</div>
-            <h3>Domain sorted and live</h3>
-            <p>We register and hook up your .co.nz domain, switch on HTTPS security, and help link the finished site straight to your Google Business Profile.</p>
           </div>
         </div>
       </div>
@@ -346,46 +320,59 @@
 
     <!-- FAQ -->
     <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Questions</div>
-          <h2>Clear answers before we start.</h2>
+      <div class="container faq-grid">
+        <div class="section-head reveal" style="margin-bottom:0;">
+          <div class="section-kicker">Questions</div>
+          <h2>Straight answers, zero jargon.</h2>
+          <p>Everything you need to know about our Christmas pricing, domains, menus, and how we work together.</p>
         </div>
-        <div class="faq-list">
+
+        <div class="faq-list reveal delay-1">
           <div class="faq-item open">
             <button class="faq-q" type="button">
-              Do you sort out the .co.nz domain name for us?
-              <span class="faq-icon">+</span>
+              <span>What is included in the 20% off Christmas sale?</span>
+              <span class="faq-plus">+</span>
             </button>
-            <div class="faq-a">
-              Yes. We register your .co.nz domain in your business name, connect it to your website, and manage the annual renewal for a simple $30 NZD yearly fee so you never have to deal with DNS records or renewal headaches. If you already own a domain, we can connect that instead at no extra cost.
+            <div class="faq-body">
+              <div class="faq-inner">
+                <p>Everything Waitematā Web builds is 20% off this December: Starter sites drop from $450 to $360 NZD, Full Custom Websites drop from $850 to $680 NZD, and optional monthly updates drop from $45 to $36/month. The only thing not discounted is the $30/year .co.nz domain renewal because we pass that straight through at cost.</p>
+              </div>
             </div>
           </div>
+
           <div class="faq-item">
             <button class="faq-q" type="button">
-              Can you put our full restaurant or cafe menu on the site with photos?
-              <span class="faq-icon">+</span>
+              <span>What types of websites can you build?</span>
+              <span class="faq-plus">+</span>
             </button>
-            <div class="faq-a">
-              Yes. Send us a photo or PDF of your current menu and any dish photos you have, and we will build a clean mobile friendly menu with sections, prices, and dietary labels like GF, V, and DF. If you do not have photos for every dish yet, we leave clean optional image spots ready to add whenever you snap new photos.
+            <div class="faq-body">
+              <div class="faq-inner">
+                <p>Pretty much anything you need online. Restaurants and takeaway menus, tradie and mechanic sites, barbers and salons, portfolios, retail stores, clinics, gyms, community clubs, and custom interactive web apps. Every build is tailored to your exact business.</p>
+              </div>
             </div>
           </div>
+
           <div class="faq-item">
             <button class="faq-q" type="button">
-              Can you connect Fresha, Setmore, Uber Eats, or Instagram?
-              <span class="faq-icon">+</span>
+              <span>Do you sort out the .co.nz domain for us?</span>
+              <span class="faq-plus">+</span>
             </button>
-            <div class="faq-a">
-              Definitely. We link directly to your existing booking or delivery platforms so customers can book a cut, reserve a table, or place an order without changing how you run your business.
+            <div class="faq-body">
+              <div class="faq-inner">
+                <p>Yes. We register your .co.nz domain under your business name, hook up all DNS and HTTPS settings, and handle the yearly renewal for $30 NZD a year. If you opt into the $36/month updates plan, your yearly domain renewal is included at no extra charge.</p>
+              </div>
             </div>
           </div>
+
           <div class="faq-item">
             <button class="faq-q" type="button">
-              How does payment work?
-              <span class="faq-icon">+</span>
+              <span>How does payment work?</span>
+              <span class="faq-plus">+</span>
             </button>
-            <div class="faq-a">
-              Your first preview is completely free. Once you decide to go ahead, payment is 50% deposit to finish customising the build and 50% upon launch via New Zealand bank transfer.
+            <div class="faq-body">
+              <div class="faq-inner">
+                <p>Your custom preview is completely free. Once you decide to launch, it is a 50% deposit to complete customisation and 50% when the live site goes up, paid via New Zealand bank transfer.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -393,33 +380,34 @@
     </section>
 
     <!-- Contact -->
-    <section class="section section-linen" id="contact">
+    <section class="section section-warm" id="contact">
       <div class="container">
-        <div class="contact-box">
+        <div class="contact-stage reveal">
           <div>
-            <div class="kicker" style="color:#7ED3C8;">Free Preview</div>
-            <h2>Ready to see what your business could look like online?</h2>
-            <p>Send a quick email with your business name, suburb, or a photo of your menu. We will reply with a live preview link within 24 to 48 hours.</p>
+            <div class="section-kicker" style="color:#8CD3CF;">Free Custom Preview</div>
+            <h2>Get a sharp new website for your Auckland business.</h2>
+            <p>Send over your business name, idea, or a photo of your menu and we will put together a free working preview within 48 hours so you can test it on your phone before spending a cent.</p>
             <!-- TODO: Replace with your real Waitematā Web Gmail address -->
             <a href="mailto:waitemataweb@gmail.com?subject=Free%20Website%20Preview%20Request" class="btn btn-light">Email Waitematā Web</a>
           </div>
-          <div class="contact-details">
-            <div class="detail-row">
+
+          <div class="contact-card">
+            <div class="contact-row">
               <label>Email</label>
               <!-- TODO: Replace with your real Waitematā Web Gmail address -->
               <strong id="contactEmail">waitemataweb@gmail.com</strong>
             </div>
-            <div class="detail-row">
+            <div class="contact-row">
               <label>Location</label>
               <strong>Auckland, New Zealand</strong>
             </div>
-            <div class="detail-row">
-              <label>Turnaround</label>
-              <strong>Preview in 48 hours, full launch in 3 to 5 days</strong>
+            <div class="contact-row">
+              <label>Christmas Offer</label>
+              <strong>20% off builds ($360 / $680) + $30/yr domain</strong>
             </div>
             <div>
-              <button type="button" class="btn btn-accent btn-sm" id="copyEmailBtn">Copy email address</button>
-              <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+              <button type="button" class="btn btn-primary btn-sm" id="copyEmailBtn">Copy email address</button>
+              <div class="copy-toast" id="copyFeedback" aria-live="polite"></div>
             </div>
           </div>
         </div>
@@ -429,11 +417,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <a href="#" class="brand">
-        <img src="assets/waitemata-web-logo-email.png" alt="Waitematā Web" class="brand-mark" />
-        <span class="brand-name">Waitematā Web</span>
-      </a>
-      <div>Local web design in Tāmaki Makaurau, Auckland</div>
+      <a href="#" class="brand-name">Waitematā Web</a>
+      <div>Custom web design in Tāmaki Makaurau, Auckland</div>
     </div>
   </footer>
 

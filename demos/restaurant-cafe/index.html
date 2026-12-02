@@ -3,148 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kauri Kitchen and Eatery | Auckland Restaurant Demo</title>
+  <title>Kauri Kitchen | Onehunga Bistro and Menu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F7F3EC;
-      --stone: #EDE6DA;
-      --white: #FFFFFF;
-      --forest: #162E26;
-      --forest-soft: #214136;
-      --terracotta: #B8502C;
-      --terracotta-dark: #973E1F;
-      --ink: #1B1917;
-      --muted: #5C5750;
+      --ivory: #FAF7F2;
+      --sand: #EFE9DE;
+      --forest: #172B23;
+      --forest-mid: #223E33;
+      --rust: #B84D27;
+      --ink: #1B1A17;
+      --muted: #615B52;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: var(--forest); margin-top: 0; line-height: 1.08; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--ivory); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; color: var(--forest); margin-top: 0; line-height: 1.03; }
     h3 { font-family: 'DM Sans', sans-serif; font-weight: 600; color: var(--forest); margin-top: 0; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
     .container { width: min(1120px, 90%); margin: 0 auto; }
 
-    .demo-bar { background: #14181C; color: #D6D3CD; font-size: 0.84rem; padding: 0.65rem 1rem; display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; align-items: center; }
-    .demo-bar a { color: #FFFFFF; font-weight: 600; text-decoration: underline; }
+    .demo-bar { background: #0A0C10; color: #CBD5E1; font-size: 0.82rem; padding: 0.6rem 1rem; display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; }
+    .demo-bar a { color: #fff; font-weight: 600; text-decoration: underline; }
+    body.in-iframe .demo-bar { display: none; }
 
-    header { background: rgba(247, 243, 236, 0.94); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; gap: 1rem; flex-wrap: wrap; }
-    .brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.65rem; color: var(--forest); }
-    .nav-actions { display: flex; gap: 0.65rem; align-items: center; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.72rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; transition: background 0.16s ease; }
-    .btn-primary { background: var(--terracotta); color: #fff; }
-    .btn-primary:hover { background: var(--terracotta-dark); }
-    .btn-soft { background: var(--stone); color: var(--forest); }
-    .btn-soft:hover { background: #E2D9C9; }
+    /* Centered Editorial Bistro Header */
+    header { padding: 1.4rem 0; background: var(--ivory); position: sticky; top: 0; z-index: 25; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.85rem; font-weight: 700; color: var(--forest); letter-spacing: 0.01em; }
+    .nav-links { display: flex; gap: 1.4rem; align-items: center; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--forest); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.72rem 1.4rem; border-radius: 4px; font-weight: 600; font-size: 0.86rem; letter-spacing: 0.02em; cursor: pointer; border: none; transition: transform 0.25s var(--ease), background 0.2s ease; }
+    .btn:hover { transform: translateY(-1px); }
     .btn-forest { background: var(--forest); color: #fff; }
+    .btn-forest:hover { background: var(--forest-mid); }
+    .btn-rust { background: var(--rust); color: #fff; }
+    .btn-sand { background: var(--sand); color: var(--forest); }
 
-    .hero { padding: 3.5rem 0 4.5rem; }
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-    .kicker { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.11em; color: var(--terracotta); margin-bottom: 0.9rem; }
-    .hero h1 { font-size: clamp(2.8rem, 5.2vw, 4.4rem); margin-bottom: 1.1rem; }
-    .hero p { color: var(--muted); font-size: 1.04rem; margin: 0 0 1.75rem; max-width: 48ch; }
-    .hero-photo { border-radius: 20px; overflow: hidden; background: var(--stone); }
-    .hero-photo img { width: 100%; height: 430px; object-fit: cover; }
+    /* Asymmetric Editorial Magazine Hero */
+    .hero { padding: 1.5rem 0 4rem; }
+    .hero-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 3rem; align-items: center; }
+    .hero-eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--rust); margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(3rem, 5.8vw, 4.7rem); margin-bottom: 1.15rem; }
+    .hero h1 em { font-style: italic; font-weight: 500; color: var(--rust); }
+    .hero p { color: var(--muted); font-size: 1rem; margin: 0 0 1.85rem; max-width: 44ch; }
+    .hero-photo-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0.9rem; align-items: end; }
+    .hero-photo-grid img { width: 100%; border-radius: 8px; object-fit: cover; }
+    .hero-photo-main { height: 420px; }
+    .hero-photo-side { height: 290px; }
 
-    .hours-strip { background: var(--forest); color: #fff; padding: 2.2rem 0; }
-    .hours-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-    .hours-cell label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #9FC5B7; margin-bottom: 0.3rem; font-weight: 600; }
-    .hours-cell strong { font-size: 0.98rem; font-weight: 500; }
+    /* Warm Olive Info Strip */
+    .bistro-strip { background: var(--forest); color: #F5F2EB; padding: 2.1rem 0; }
+    .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .strip-cell span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: #A6C2B5; margin-bottom: 0.25rem; }
+    .strip-cell strong { font-weight: 500; font-size: 0.94rem; }
 
-    section { padding: 4.75rem 0; }
-    .menu-head { max-width: 640px; margin-bottom: 2rem; }
-    .menu-head h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 0.6rem; }
-    .menu-head p { color: var(--muted); margin: 0; }
+    /* Interactive Menu with Category + Dietary Filter */
+    section { padding: 4.5rem 0; }
+    .menu-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
+    .menu-header h2 { font-size: clamp(2.4rem, 4.4vw, 3.5rem); margin-bottom: 0.35rem; }
+    .menu-header p { color: var(--muted); margin: 0; font-size: 0.95rem; }
 
-    .menu-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.25rem; }
-    .tab-btn { background: var(--stone); border: none; color: var(--forest); padding: 0.7rem 1.3rem; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+    .controls-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.25rem; }
+    .tab-group, .diet-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab-btn { background: var(--sand); border: none; color: var(--forest); padding: 0.62rem 1.2rem; border-radius: 4px; font-family: inherit; font-weight: 600; font-size: 0.86rem; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
     .tab-btn.active { background: var(--forest); color: #fff; }
+    .diet-btn { background: transparent; border: none; color: var(--muted); padding: 0.48rem 0.9rem; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 0.8rem; cursor: pointer; background: #EFECE5; }
+    .diet-btn.active { background: var(--rust); color: #fff; }
 
-    .menu-panel { display: none; }
-    .menu-panel.active { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+    .dish { background: #FFFFFF; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.35s var(--ease); }
+    .dish:hover { transform: translateY(-3px); }
+    .dish.hidden { display: none; }
+    .dish-media { height: 220px; width: 100%; overflow: hidden; background: var(--sand); }
+    .dish-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .dish:hover .dish-media img { transform: scale(1.04); }
 
-    .dish { background: var(--white); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
-    .dish-media { height: 220px; width: 100%; overflow: hidden; background: var(--stone); position: relative; }
-    .dish-media img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Clean styled dish photo placeholder */
     .dish-placeholder {
       width: 100%;
       height: 100%;
-      background: #E9E2D6;
+      background: #EFE9DF;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 1.5rem;
-      color: #6B645B;
-    }
-    .dish-placeholder-badge {
-      background: rgba(22, 46, 38, 0.08);
       color: var(--forest);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.6rem;
     }
-    .dish-placeholder strong {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.45rem;
-      font-weight: 400;
-      color: var(--forest);
-      margin-bottom: 0.2rem;
+    .cam-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(23, 43, 35, 0.08);
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.65rem;
     }
-    .dish-placeholder span {
-      font-size: 0.82rem;
-      color: #746D63;
-    }
+    .dish-placeholder strong { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 600; }
+    .dish-placeholder span { font-size: 0.78rem; color: var(--muted); }
 
-    .dish-body { padding: 1.45rem 1.55rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
-    .dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.45rem; }
-    .dish-top h3 { font-size: 1.15rem; margin: 0; }
-    .dish-price { font-weight: 700; color: var(--terracotta); font-size: 1.08rem; white-space: nowrap; }
-    .dish-body p { margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; flex: 1; }
-    .tags { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-    .tag { font-size: 0.74rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px; background: #EAF2EE; color: var(--forest); }
-    .tag.popular { background: #F8E8DC; color: #8C381A; }
+    .dish-body { padding: 1.4rem 1.5rem 1.55rem; display: flex; flex-direction: column; flex: 1; }
+    .dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.4rem; }
+    .dish-top h3 { font-size: 1.08rem; margin: 0; }
+    .dish-price { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 1.35rem; color: var(--rust); }
+    .dish-body p { margin: 0 0 1rem; color: var(--muted); font-size: 0.9rem; flex: 1; }
+    .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 0.22rem 0.6rem; border-radius: 4px; background: var(--sand); color: var(--forest); }
+    .tag.star { background: #F5E3DB; color: var(--rust); }
 
-    .book-section { background: var(--stone); }
-    .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .book-grid h2 { font-size: clamp(2.1rem, 3.8vw, 3rem); margin-bottom: 0.8rem; }
-    .book-card { background: var(--white); border-radius: 18px; padding: 2rem; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.1rem; }
+    /* Reservation Band */
+    .reserve-band { background: var(--sand); }
+    .reserve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .reserve-grid h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 0.7rem; }
+    .reserve-card { background: #FFFFFF; border-radius: 10px; padding: 2rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
     .full { grid-column: 1 / -1; }
-    input, select { width: 100%; padding: 0.8rem 0.95rem; border: none; background: var(--cream); border-radius: 10px; font-family: inherit; font-size: 0.93rem; color: var(--ink); }
-    .msg { color: var(--forest); font-weight: 600; font-size: 0.9rem; margin-top: 0.85rem; }
+    input, select { width: 100%; padding: 0.8rem 0.9rem; border: none; background: var(--ivory); border-radius: 6px; font-family: inherit; font-size: 0.9rem; color: var(--ink); }
+    .msg { color: var(--forest); font-weight: 600; font-size: 0.88rem; margin-top: 0.75rem; }
 
-    footer { background: var(--forest); color: #C7D3CE; padding: 2.25rem 0; text-align: center; font-size: 0.88rem; }
-    footer a { color: #FFFFFF; font-weight: 600; text-decoration: underline; }
-
-    @media (max-width: 860px) {
-      .hero-grid, .hours-grid, .menu-panel.active, .book-grid, .form-grid { grid-template-columns: 1fr; }
-      .hero-photo img { height: 300px; }
+    footer { background: var(--forest); color: #C2CFC9; padding: 2.2rem 0; text-align: center; font-size: 0.86rem; }
+    footer a { color: #fff; font-weight: 600; text-decoration: underline; }
+    @media (max-width: 820px) {
+      .hero-grid, .strip-grid, .menu-grid, .reserve-grid, .form-grid { grid-template-columns: 1fr; }
+      .hero-photo-main { height: 300px; }
+      .hero-photo-side { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span>Waitematā Web Demo: Auckland Restaurant and Interactive Menu</span>
-    <a href="../../index.html#work">Back to Waitematā Web</a>
+    <span>Waitematā Web Demo: Warm Editorial Auckland Bistro</span>
+    <a href="../../index.html#demos">Back to Waitematā Web</a>
   </div>
 
   <header>
     <div class="container nav">
       <div class="brand">Kauri Kitchen</div>
-      <div class="nav-actions">
-        <a href="#menu" class="btn btn-soft">Menu</a>
-        <a href="#book" class="btn btn-primary">Book a table</a>
+      <div class="nav-links">
+        <a href="#menu">The Menu</a>
+        <a href="#reserve">Reservations</a>
+        <a href="tel:090000000" class="btn btn-forest">Order Takeaway</a>
       </div>
     </div>
   </header>
@@ -152,247 +155,150 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="kicker">Onehunga, Auckland</div>
-        <h1>Seasonal Kiwi dining, fresh coffee and easy takeaway.</h1>
-        <p>Browse our full up to date menu right on your phone with dish photos and clear dietary labels. Made fresh daily with local produce for dine in or quick pick up.</p>
-        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <a href="#menu" class="btn btn-primary">Browse the menu</a>
-          <a href="tel:090000000" class="btn btn-soft">Call (09) 000 0000</a>
+        <div class="hero-eyebrow">Onehunga Mall, Auckland</div>
+        <h1>Seasonal plates, <em>warm hospitality</em> and local produce.</h1>
+        <p>Browse our full kitchen menu with photos, filter by Gluten Free, Vegetarian, or Dairy Free, and call ahead for quick neighbourhood takeaway.</p>
+        <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
+          <a href="#menu" class="btn btn-forest">Explore the menu</a>
+          <a href="#reserve" class="btn btn-sand">Book a table</a>
         </div>
       </div>
-      <div class="hero-photo">
-        <img src="../../assets/menu-snapper.jpg" alt="Pan seared New Zealand snapper with crushed potatoes and broccolini" />
+      <div class="hero-photo-grid">
+        <img src="../../assets/menu-snapper.jpg" alt="Pan seared New Zealand snapper" class="hero-photo-main" />
+        <img src="../../assets/menu-pork-belly.jpg" alt="Crispy glazed pork belly bowl" class="hero-photo-side" />
       </div>
     </div>
   </section>
 
-  <div class="hours-strip">
-    <div class="container hours-grid">
-      <div class="hours-cell">
-        <label>Tuesday to Friday</label>
-        <strong>7:30am to 9:00pm</strong>
-      </div>
-      <div class="hours-cell">
-        <label>Saturday and Sunday</label>
-        <strong>8:00am to 9:30pm</strong>
-      </div>
-      <div class="hours-cell">
-        <label>Location</label>
-        <strong>Onehunga Mall, Auckland</strong>
-      </div>
-      <div class="hours-cell">
-        <label>Takeaway Orders</label>
-        <strong>Call ahead or walk in</strong>
-      </div>
+  <div class="bistro-strip">
+    <div class="container strip-grid">
+      <div class="strip-cell"><span>Tuesday to Friday</span><strong>7:30am to 9:00pm</strong></div>
+      <div class="strip-cell"><span>Saturday and Sunday</span><strong>8:00am to 9:30pm</strong></div>
+      <div class="strip-cell"><span>Address</span><strong>Onehunga Mall, Auckland</strong></div>
+      <div class="strip-cell"><span>Takeaway Phone</span><strong>(09) 000 0000</strong></div>
     </div>
   </div>
 
   <section id="menu">
     <div class="container">
-      <div class="menu-head">
-        <div class="kicker">Mobile Friendly Menu</div>
-        <h2>Fresh from the kitchen.</h2>
-        <p>Switch between categories below. Gluten Free (GF), Dairy Free (DF), and Vegetarian (V) dishes are clearly marked, with dedicated photo spaces ready for your own dish photography.</p>
+      <div class="menu-header">
+        <div>
+          <h2>Seasonal Menu</h2>
+          <p>Tap a section or filter by dietary preference. Placeholder frames show where your own dish photos sit.</p>
+        </div>
       </div>
 
-      <div class="menu-tabs" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="mains">Dinner and Mains</button>
-        <button class="tab-btn" type="button" data-tab="brunch">All Day Brunch</button>
-        <button class="tab-btn" type="button" data-tab="takeaway">Takeaway Packs</button>
-        <button class="tab-btn" type="button" data-tab="drinks">Coffee and Drinks</button>
+      <div class="controls-row">
+        <div class="tab-group" id="catTabs">
+          <button class="tab-btn active" type="button" data-cat="mains">Dinner and Mains</button>
+          <button class="tab-btn" type="button" data-cat="brunch">All Day Brunch</button>
+          <button class="tab-btn" type="button" data-cat="takeaway">Takeaway</button>
+        </div>
+        <div class="diet-group" id="dietTabs">
+          <button class="diet-btn active" type="button" data-diet="all">All</button>
+          <button class="diet-btn" type="button" data-diet="gf">GF</button>
+          <button class="diet-btn" type="button" data-diet="df">DF</button>
+          <button class="diet-btn" type="button" data-diet="v">V</button>
+        </div>
       </div>
 
-      <!-- Mains -->
-      <div class="menu-panel active" id="tab-mains">
-        <article class="dish">
-          <div class="dish-media">
-            <img src="../../assets/menu-pork-belly.jpg" alt="Crispy glazed pork belly over jasmine rice with red cabbage slaw" />
-          </div>
+      <div class="menu-grid" id="menuGrid">
+        <article class="dish" data-cat="mains" data-diet="df">
+          <div class="dish-media"><img src="../../assets/menu-pork-belly.jpg" alt="Crispy Pork Belly Bowl" /></div>
           <div class="dish-body">
             <div class="dish-top"><h3>Crispy Pork Belly Bowl</h3><span class="dish-price">$28</span></div>
-            <p>Slow braised New Zealand pork belly with caramelised soy glaze, pickled red cabbage slaw, sesame, coriander, and steamed jasmine rice.</p>
-            <div class="tags"><span class="tag popular">House Favourite</span><span class="tag">DF</span></div>
+            <p>Slow braised NZ pork belly, caramelised soy glaze, pickled red cabbage slaw, toasted sesame, and steamed jasmine rice.</p>
+            <div class="tags"><span class="tag star">Favourite</span><span class="tag">DF</span></div>
           </div>
         </article>
 
-        <article class="dish">
-          <div class="dish-media">
-            <img src="../../assets/menu-snapper.jpg" alt="Pan seared New Zealand snapper fillet over crushed potatoes and broccolini" />
-          </div>
+        <article class="dish" data-cat="mains" data-diet="gf">
+          <div class="dish-media"><img src="../../assets/menu-snapper.jpg" alt="Waitematā Market Snapper" /></div>
           <div class="dish-body">
             <div class="dish-top"><h3>Waitematā Market Snapper</h3><span class="dish-price">$31</span></div>
-            <p>Pan seared line caught snapper over crushed agria potatoes, charred broccolini, capers, and lemon herb butter.</p>
-            <div class="tags"><span class="tag popular">Chef Pick</span><span class="tag">GF</span></div>
+            <p>Pan seared line caught snapper over crushed agria potatoes, charred broccolini, capers, and warm lemon herb butter.</p>
+            <div class="tags"><span class="tag star">Chef Pick</span><span class="tag">GF</span></div>
           </div>
         </article>
 
-        <article class="dish">
+        <article class="dish" data-cat="mains" data-diet="gf">
           <div class="dish-media">
             <div class="dish-placeholder">
-              <span class="dish-placeholder-badge">Image Placeholder</span>
-              <strong>Chargrilled Lamb Rump</strong>
-              <span>Swap in your restaurant dish photo here</span>
+              <div class="cam-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+              <strong>Dish Photo Placeholder</strong>
+              <span>Chargrilled Lamb Rump photo goes here</span>
             </div>
           </div>
           <div class="dish-body">
             <div class="dish-top"><h3>Chargrilled Lamb Rump</h3><span class="dish-price">$33</span></div>
-            <p>Medium rare New Zealand lamb served with roasted kumara, whipped feta, rosemary jus, and toasted pumpkin seeds.</p>
+            <p>Medium rare NZ lamb served with roasted kumara, whipped feta, rosemary jus, and toasted pumpkin seeds.</p>
             <div class="tags"><span class="tag">GF</span></div>
           </div>
         </article>
 
-        <article class="dish">
-          <div class="dish-media">
-            <div class="dish-placeholder">
-              <span class="dish-placeholder-badge">Image Placeholder</span>
-              <strong>Roasted Pumpkin Miso Bowl</strong>
-              <span>Swap in your restaurant dish photo here</span>
-            </div>
-          </div>
+        <article class="dish" data-cat="mains" data-diet="gf df v">
+          <div class="dish-media"><img src="../../assets/menu-bowl.jpg" alt="Seasonal grain and brunch bowl spread" /></div>
           <div class="dish-body">
             <div class="dish-top"><h3>Roasted Pumpkin Miso Bowl</h3><span class="dish-price">$24</span></div>
-            <p>Caramelised crown pumpkin, crispy tofu, edamame, avocado, brown rice, and toasted sesame miso dressing.</p>
+            <p>Caramelised crown pumpkin, crispy tofu, edamame, avocado, brown rice, and sesame miso dressing.</p>
             <div class="tags"><span class="tag">V</span><span class="tag">GF</span><span class="tag">DF</span></div>
           </div>
         </article>
-      </div>
 
-      <!-- Brunch -->
-      <div class="menu-panel" id="tab-brunch">
-        <article class="dish">
-          <div class="dish-media">
-            <div class="dish-placeholder">
-              <span class="dish-placeholder-badge">Image Placeholder</span>
-              <strong>Kauri Big Breakfast</strong>
-              <span>Add your brunch plate photo here</span>
-            </div>
-          </div>
+        <article class="dish hidden" data-cat="brunch" data-diet="v">
+          <div class="dish-media"><img src="../../assets/menu-brunch.jpg" alt="Smashed avocado sourdough toast with crispy fried egg" /></div>
           <div class="dish-body">
-            <div class="dish-top"><h3>Kauri Big Breakfast</h3><span class="dish-price">$27</span></div>
-            <p>Two free range eggs your way, streaky bacon, kransky sausage, thyme mushrooms, hash browns, and sourdough toast.</p>
-            <div class="tags"><span class="tag popular">Weekend Hit</span></div>
+            <div class="dish-top"><h3>Avocado Toast and Free Range Egg</h3><span class="dish-price">$22</span></div>
+            <p>Toasted multigrain sourdough topped with smashed avocado, chilli flakes, cracked pepper, and a crispy free range egg.</p>
+            <div class="tags"><span class="tag star">Weekend Hit</span><span class="tag">V</span></div>
           </div>
         </article>
 
-        <article class="dish">
-          <div class="dish-media">
-            <div class="dish-placeholder">
-              <span class="dish-placeholder-badge">Image Placeholder</span>
-              <strong>Eggs Benedict</strong>
-              <span>Add your brunch plate photo here</span>
-            </div>
-          </div>
+        <article class="dish hidden" data-cat="brunch" data-diet="df">
+          <div class="dish-media"><img src="../../assets/menu-coffee.jpg" alt="Warm toasted breakfast plate with roasted tomatoes and egg" /></div>
           <div class="dish-body">
-            <div class="dish-top"><h3>Eggs Benedict</h3><span class="dish-price">$24</span></div>
-            <p>Poached free range eggs on toasted brioche with house hollandaise and your choice of smoked salmon, bacon, or spinach.</p>
-            <div class="tags"><span class="tag">GF Option</span></div>
-          </div>
-        </article>
-
-        <article class="dish">
-          <div class="dish-media">
-            <div class="dish-placeholder">
-              <span class="dish-placeholder-badge">Image Placeholder</span>
-              <strong>Corn and Halloumi Fritters</strong>
-              <span>Add your brunch plate photo here</span>
-            </div>
-          </div>
-          <div class="dish-body">
-            <div class="dish-top"><h3>Corn and Halloumi Fritters</h3><span class="dish-price">$23</span></div>
-            <p>Sweetcorn fritters stacked with grilled halloumi, smashed avocado, chilli tomato jam, and fresh rocket.</p>
-            <div class="tags"><span class="tag">V</span></div>
-          </div>
-        </article>
-
-        <article class="dish">
-          <div class="dish-media">
-            <div class="dish-placeholder">
-              <span class="dish-placeholder-badge">Image Placeholder</span>
-              <strong>Crispy Banh Mi Roll</strong>
-              <span>Add your lunch special photo here</span>
-            </div>
-          </div>
-          <div class="dish-body">
-            <div class="dish-top"><h3>Crispy Banh Mi Roll</h3><span class="dish-price">$17</span></div>
-            <p>Crunchy baguette filled with lemongrass chicken or crispy tofu, pickled carrot, fresh coriander, and chilli mayo.</p>
-            <div class="tags"><span class="tag popular">Lunch Special</span></div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Takeaway -->
-      <div class="menu-panel" id="tab-takeaway">
-        <article class="dish">
-          <div class="dish-media">
-            <img src="../../assets/menu-pork-belly.jpg" alt="Takeaway feast dish preview" />
-          </div>
-          <div class="dish-body">
-            <div class="dish-top"><h3>Family Feast Box (Serves 4)</h3><span class="dish-price">$68</span></div>
-            <p>Choice of two mains, large crispy fries or jasmine rice, fresh garden slaw, and four house dipping sauces. Ready in 20 minutes.</p>
-            <div class="tags"><span class="tag popular">Best Value</span></div>
-          </div>
-        </article>
-
-        <article class="dish">
-          <div class="dish-media">
-            <div class="dish-placeholder">
-              <span class="dish-placeholder-badge">Image Placeholder</span>
-              <strong>Weekday Lunch Bento</strong>
-              <span>Add your takeaway box photo here</span>
-            </div>
-          </div>
-          <div class="dish-body">
-            <div class="dish-top"><h3>Weekday Lunch Bento</h3><span class="dish-price">$19</span></div>
-            <p>Fast pick up lunch box with your choice of protein, steamed rice, pickled greens, and house sauce. Available Tuesday to Friday.</p>
-            <div class="tags"><span class="tag">Fast Pick Up</span></div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Drinks -->
-      <div class="menu-panel" id="tab-drinks">
-        <article class="dish">
-          <div class="dish-media">
-            <div class="dish-placeholder">
-              <span class="dish-placeholder-badge">Image Placeholder</span>
-              <strong>Auckland Roasted Coffee</strong>
-              <span>Add your coffee photo here</span>
-            </div>
-          </div>
-          <div class="dish-body">
-            <div class="dish-top"><h3>Auckland Roasted Espresso</h3><span class="dish-price">$5.50</span></div>
-            <p>Flat white, latte, long black, or iced coffee. Oat, soy, and coconut milk available on request.</p>
+            <div class="dish-top"><h3>Kauri Morning Plate</h3><span class="dish-price">$24</span></div>
+            <p>Thick golden toast, baked free range egg, roasted vine tomatoes, fresh garden greens, and house relish.</p>
             <div class="tags"><span class="tag">DF Option</span></div>
           </div>
         </article>
 
-        <article class="dish">
+        <article class="dish hidden" data-cat="takeaway" data-diet="df">
+          <div class="dish-media"><img src="../../assets/menu-pork-belly.jpg" alt="Family Feast Box" /></div>
+          <div class="dish-body">
+            <div class="dish-top"><h3>Family Feast Box (Serves 4)</h3><span class="dish-price">$68</span></div>
+            <p>Any two house mains, large crispy fries or steamed jasmine rice, pickled slaw, and four sauces. Ready in 20 minutes.</p>
+            <div class="tags"><span class="tag star">Best Value</span><span class="tag">DF</span></div>
+          </div>
+        </article>
+
+        <article class="dish hidden" data-cat="takeaway" data-diet="gf v">
           <div class="dish-media">
             <div class="dish-placeholder">
-              <span class="dish-placeholder-badge">Image Placeholder</span>
-              <strong>House Iced Peach Tea</strong>
-              <span>Add your cold drink photo here</span>
+              <div class="cam-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+              <strong>Dish Photo Placeholder</strong>
+              <span>Weekday Lunch Bento photo goes here</span>
             </div>
           </div>
           <div class="dish-body">
-            <div class="dish-top"><h3>House Iced Peach Tea</h3><span class="dish-price">$7.50</span></div>
-            <p>Freshly brewed black tea shaken with ripe peach puree, lemon, and garden mint over ice.</p>
-            <div class="tags"><span class="tag">V</span><span class="tag">GF</span></div>
+            <div class="dish-top"><h3>Weekday Lunch Bento</h3><span class="dish-price">$19</span></div>
+            <p>Fast pick up lunch box with your choice of protein or crispy tofu, steamed rice, pickled greens, and sesame dressing.</p>
+            <div class="tags"><span class="tag">GF</span><span class="tag">V</span></div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="book-section" id="book">
-    <div class="container book-grid">
+  <section class="reserve-band" id="reserve">
+    <div class="container reserve-grid">
       <div>
-        <div class="kicker">Bookings and Catering</div>
-        <h2>Reserve a table or ask about takeaway platters.</h2>
-        <p style="color:var(--muted);">Book a table for dinner, weekend brunch, or catering for an Auckland office or family gathering. For same day tables, call us on <strong>(09) 000 0000</strong>.</p>
+        <div class="hero-eyebrow">Reservations</div>
+        <h2>Join us for dinner or weekend brunch.</h2>
+        <p style="color:var(--muted);">Request a table below or ask about catering platters. For tonight's tables, call (09) 000 0000.</p>
       </div>
-      <div class="book-card">
-        <h3>Quick booking request</h3>
+      <div class="reserve-card">
+        <h3>Table request</h3>
         <form class="form-grid" id="restForm">
           <input type="text" placeholder="Your name" required />
           <input type="tel" placeholder="Phone number" required />
@@ -401,35 +307,53 @@
             <option>2 Guests</option>
             <option>3 to 4 Guests</option>
             <option>5 to 8 Guests</option>
-            <option>Large Group or Catering</option>
+            <option>Catering</option>
           </select>
-          <input type="text" placeholder="Date and time (e.g. Fri 7pm)" required />
-          <button type="submit" class="btn btn-forest full">Request table</button>
+          <input type="text" placeholder="Date and time" required />
+          <button type="submit" class="btn btn-rust full">Request table</button>
         </form>
         <div class="msg" id="restMsg"></div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="container">
-      Kauri Kitchen Demo Site, designed by <a href="../../index.html">Waitematā Web</a> in Auckland
-    </div>
-  </footer>
+  <footer><div class="container">Kauri Kitchen Demo built by <a href="../../index.html">Waitematā Web</a></div></footer>
 
   <script>
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
+    if (window.self !== window.top) document.body.classList.add('in-iframe');
+    let activeCat = 'mains';
+    let activeDiet = 'all';
+
+    function filterMenu() {
+      document.querySelectorAll('#menuGrid .dish').forEach((dish) => {
+        const matchCat = dish.dataset.cat === activeCat;
+        const diets = (dish.dataset.diet || '').split(' ');
+        const matchDiet = activeDiet === 'all' || diets.includes(activeDiet);
+        dish.classList.toggle('hidden', !(matchCat && matchDiet));
+      });
+    }
+
+    document.querySelectorAll('#catTabs .tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.menu-panel').forEach((p) => p.classList.remove('active'));
+        document.querySelectorAll('#catTabs .tab-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        activeCat = btn.dataset.cat;
+        filterMenu();
+      });
+    });
+
+    document.querySelectorAll('#dietTabs .diet-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#dietTabs .diet-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeDiet = btn.dataset.diet;
+        filterMenu();
       });
     });
 
     document.getElementById('restForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      document.getElementById('restMsg').textContent = 'Demo mode: On your live site, this emails your restaurant or links straight to your booking app.';
+      document.getElementById('restMsg').textContent = 'Demo mode: Table requests email your restaurant or link straight to your booking app.';
       this.reset();
     });
   </script>
