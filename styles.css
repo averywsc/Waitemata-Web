@@ -803,14 +803,14 @@ img {
 
 .pricing-bento {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.75rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
 }
 
 .tier-card {
   background: #FFFFFF;
   border-radius: var(--radius-xl);
-  padding: 2.5rem;
+  padding: 2.15rem;
   display: flex;
   flex-direction: column;
   transition: transform 0.35s var(--ease-out);
