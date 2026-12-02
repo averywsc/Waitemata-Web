@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kauri Kitchen &amp; Eatery | Auckland Restaurant &amp; Menu (Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #14332A;
+      --terracotta: #C25934;
+      --terracotta-dark: #9F4322;
+      --cream: #FAF7F2;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --border: #E7E0D6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; margin-top: 0; color: var(--forest); letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 92%); margin: 0 auto; }
+
+    .demo-bar { background: #0B1F33; color: #CBD5E1; font-size: 0.84rem; padding: 0.55rem 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .demo-bar a { color: #5EEAD4; font-weight: 700; text-decoration: underline; }
+
+    header { background: rgba(250, 247, 242, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--forest); }
+    .brand span { color: var(--terracotta); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.72rem 1.3rem; border-radius: 9px; font-weight: 700; font-size: 0.92rem; cursor: pointer; border: none; transition: background 0.15s ease; }
+    .btn-primary { background: var(--terracotta); color: #fff; }
+    .btn-primary:hover { background: var(--terracotta-dark); }
+    .btn-outline { background: transparent; border: 1.5px solid #C8BEB0; color: var(--forest); }
+
+    .hero { background: linear-gradient(135deg, #14332A 0%, #1F4D3F 65%, #3B281E 100%); color: #fff; padding: 4.4rem 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
+    .pill { display: inline-block; background: rgba(255,255,255,0.14); color: #FDE68A; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 1rem; letter-spacing: 0.05em; }
+    .hero h1 { color: #fff; font-size: clamp(2.1rem, 4.2vw, 3.3rem); margin-bottom: 1rem; line-height: 1.12; }
+    .hero p { color: #E7E5E4; font-size: 1.05rem; margin-bottom: 1.65rem; max-width: 52ch; }
+    .info-panel { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 1.7rem; }
+    .info-panel h3 { color: #fff; margin-bottom: 0.9rem; }
+    .info-row { display: flex; justify-content: space-between; padding: 0.48rem 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 0.92rem; color: #F5F5F4; gap: 1rem; }
+    .info-row:last-child { border-bottom: none; }
+
+    section { padding: 4.2rem 0; }
+    .menu-tabs { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1.5rem 0 2rem; }
+    .tab-btn { background: #fff; border: 1.5px solid var(--border); color: var(--forest); padding: 0.65rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .tab-btn.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+
+    .menu-panel { display: none; }
+    .menu-panel.active { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .dish { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.4rem; }
+    .dish-top strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; color: var(--forest); }
+    .dish-price { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--terracotta); font-size: 1.05rem; white-space: nowrap; }
+    .dish p { margin: 0 0 0.7rem; color: var(--muted); font-size: 0.91rem; }
+    .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.52rem; border-radius: 5px; background: #ECFDF5; color: #065F46; }
+    .tag.popular { background: #FEF3C7; color: #92400E; }
+
+    .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+    .book-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.85rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-top: 1rem; }
+    .full { grid-column: 1 / -1; }
+    input, select { width: 100%; padding: 0.72rem 0.85rem; border: 1px solid #D6CCC2; border-radius: 8px; font-family: inherit; font-size: 0.92rem; }
+    .msg { color: #0F766E; font-weight: 700; font-size: 0.9rem; margin-top: 0.75rem; }
+
+    footer { background: var(--forest); color: #D6D3D1; padding: 2rem 0; text-align: center; font-size: 0.88rem; }
+    @media (max-width: 820px) {
+      .hero-grid, .menu-panel.active, .book-grid, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>Waitematā Web Demo:</strong> Auckland Restaurant, Cafe &amp; Interactive Menu Template</span>
+    <a href="../../index.html#work">← Back to Waitematā Web</a>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">Kauri <span>Kitchen</span></div>
+      <div style="display:flex; gap:0.7rem; align-items:center;">
+        <a href="#menu" class="btn btn-outline">Full Menu</a>
+        <a href="#book" class="btn btn-primary">Book a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Dine-In &amp; Takeaway • Onehunga / Central Auckland</span>
+        <h1>Fresh seasonal Kiwi dining, craft coffee &amp; easy takeaway.</h1>
+        <p>Browse our full up-to-date menu right on your phone—no squinting at blurry PDFs. Made fresh daily with local produce, gluten-free and vegetarian options clearly marked.</p>
+        <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+          <a href="#menu" class="btn btn-primary">View Mobile Menu</a>
+          <a href="tel:090000000" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);">Order Takeaway: (09) 000 0000</a>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <h3>Hours &amp; Location</h3>
+        <div class="info-row"><span>Tue – Fri</span><strong>7:30am – 9:00pm</strong></div>
+        <div class="info-row"><span>Sat – Sun</span><strong>8:00am – 9:30pm</strong></div>
+        <div class="info-row"><span>Monday</span><strong>Closed</strong></div>
+        <div class="info-row"><span>Location</span><strong>Onehunga Mall, Auckland</strong></div>
+        <div class="info-row"><span>Takeaway</span><strong>Call ahead or walk in</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <h2 style="font-size:2.1rem; margin-bottom:0.4rem;">Interactive Menu</h2>
+      <p style="color:var(--muted); margin:0;">Tap a category to browse. Clearly marked for Gluten-Free (GF), Dairy-Free (DF), and Vegetarian (V).</p>
+
+      <div class="menu-tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="mains">Dinner &amp; Mains</button>
+        <button class="tab-btn" type="button" data-tab="brunch">All-Day Brunch</button>
+        <button class="tab-btn" type="button" data-tab="takeaway">Takeaway Packs</button>
+        <button class="tab-btn" type="button" data-tab="drinks">Coffee &amp; Drinks</button>
+      </div>
+
+      <!-- Mains -->
+      <div class="menu-panel active" id="tab-mains">
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Crispy Pork Belly &amp; Slaw</strong><span class="dish-price">$28</span></div>
+            <p>Slow-braised NZ pork belly with caramelised soy glaze, pickled red cabbage slaw, sesame, and steamed jasmine rice.</p>
+          </div>
+          <div class="tags"><span class="tag popular">House Favourite</span><span class="tag">DF</span></div>
+        </div>
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Waitematā Market Fish</strong><span class="dish-price">$31</span></div>
+            <p>Pan-seared line-caught snapper over crushed agria potatoes, charred broccolini, capers, and lemon herb butter.</p>
+          </div>
+          <div class="tags"><span class="tag">GF</span></div>
+        </div>
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Chargrilled Lamb Rump</strong><span class="dish-price">$33</span></div>
+            <p>Medium-rare NZ lamb with roasted kumara, whipped feta, rosemary jus, and toasted pumpkin seeds.</p>
+          </div>
+          <div class="tags"><span class="tag">GF</span></div>
+        </div>
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Roasted Pumpkin &amp; Miso Bowl</strong><span class="dish-price">$24</span></div>
+            <p>Caramelised crown pumpkin, crispy tofu, edamame, avocado, brown rice, and sesame miso dressing.</p>
+          </div>
+          <div class="tags"><span class="tag">V</span><span class="tag">GF</span><span class="tag">DF</span></div>
+        </div>
+      </div>
+
+      <!-- Brunch -->
+      <div class="menu-panel" id="tab-brunch">
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Kauri Big Breakfast</strong><span class="dish-price">$27</span></div>
+            <p>Two free-range eggs your way, streaky bacon, kransky sausage, thyme mushrooms, hash browns, and sourdough toast.</p>
+          </div>
+          <div class="tags"><span class="tag popular">Weekend Hit</span></div>
+        </div>
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Eggs Benedict</strong><span class="dish-price">$24</span></div>
+            <p>Poached free-range eggs on toasted brioche with house hollandaise. Choice of smoked salmon, bacon, or spinach.</p>
+          </div>
+          <div class="tags"><span class="tag">GF Option</span></div>
+        </div>
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Crispy Corn &amp; Halloumi Fritters</strong><span class="dish-price">$23</span></div>
+            <p>Sweetcorn fritters stacked with grilled halloumi, smashed avocado, chilli tomato jam, and rocket.</p>
+          </div>
+          <div class="tags"><span class="tag">V</span></div>
+        </div>
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Banh Mi Crispy Roll</strong><span class="dish-price">$17</span></div>
+            <p>Crunchy Vietnamese baguette packed with lemongrass chicken or crispy tofu, pickled carrot, coriander, and chilli mayo.</p>
+          </div>
+          <div class="tags"><span class="tag popular">Lunch Special</span></div>
+        </div>
+      </div>
+
+      <!-- Takeaway -->
+      <div class="menu-panel" id="tab-takeaway">
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Family Feast Box (Serves 4)</strong><span class="dish-price">$68</span></div>
+            <p>Choice of 2 mains, large crispy fries or jasmine rice, fresh garden slaw, and 4 dipping sauces. Ready in 20 minutes.</p>
+          </div>
+          <div class="tags"><span class="tag popular">Best Value</span></div>
+        </div>
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Weekday Lunch Bento</strong><span class="dish-price">$19</span></div>
+            <p>Quick pick-up box with your choice of protein, steamed rice, pickled veg, and house sauce. Tue–Fri 11:30am–2:30pm.</p>
+          </div>
+          <div class="tags"><span class="tag">Fast Pick-Up</span></div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="menu-panel" id="tab-drinks">
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>Auckland Roasted Espresso</strong><span class="dish-price">$5.50</span></div>
+            <p>Flat white, latte, long black, or iced coffee. Oat, soy, and coconut milk available.</p>
+          </div>
+          <div class="tags"><span class="tag">DF Option</span></div>
+        </div>
+        <div class="dish">
+          <div>
+            <div class="dish-top"><strong>House Iced Peach &amp; Mint Tea</strong><span class="dish-price">$7.50</span></div>
+            <p>Freshly brewed black tea shaken with ripe peach puree, lemon, and garden mint over ice.</p>
+          </div>
+          <div class="tags"><span class="tag">V</span><span class="tag">GF</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="background:#F2ECE3;">
+    <div class="container book-grid">
+      <div>
+        <h2 style="font-size:2rem;">Reserve a Table or Catering</h2>
+        <p style="color:var(--muted);">Book a table for dinner, weekend brunch, or ask about takeaway platters for your Auckland office or family event. Need a table tonight? Call us directly on <strong>(09) 000 0000</strong>.</p>
+      </div>
+      <div class="book-card">
+        <h3>Quick Table Request</h3>
+        <form class="form-grid" id="restForm">
+          <input type="text" placeholder="Your name" required />
+          <input type="tel" placeholder="Phone number" required />
+          <select required>
+            <option value="">Party size...</option>
+            <option>2 Guests</option>
+            <option>3–4 Guests</option>
+            <option>5–8 Guests</option>
+            <option>Large Group / Catering</option>
+          </select>
+          <input type="text" placeholder="Date &amp; time (e.g. Fri 7pm)" required />
+          <button type="submit" class="btn btn-primary full">Request Booking</button>
+        </form>
+        <div class="msg" id="restMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Kauri Kitchen &amp; Eatery (Demo Site) • Built by <a href="../../index.html" style="color:#5EEAD4; font-weight:700;">Waitematā Web</a>, Auckland NZ
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.menu-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.getElementById('restForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('restMsg').textContent = 'Demo mode: On your live site, this sends a booking email or links straight to your TableCheck/ResDiary/UberEats page!';
+      this.reset();
+    });
+  </script>
+</body>
+</html>

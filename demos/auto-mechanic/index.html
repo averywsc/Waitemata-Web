@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onehunga Precision Auto &amp; WOF | Auckland Mechanic (Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #111827;
+      --red: #DC2626;
+      --red-dark: #B91C1C;
+      --slate: #F3F4F6;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', sans-serif; color: var(--dark); background: #fff; line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; margin-top: 0; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    .demo-bar { background: #0B1F33; color: #CBD5E1; font-size: 0.84rem; padding: 0.55rem 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .demo-bar a { color: #5EEAD4; font-weight: 700; text-decoration: underline; }
+
+    header { background: var(--dark); color: #fff; padding: 0.95rem 0; position: sticky; top: 0; z-index: 20; border-bottom: 2px solid var(--red); }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
+    .brand span { color: #F87171; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.72rem 1.3rem; border-radius: 8px; font-weight: 700; font-size: 0.92rem; cursor: pointer; border: none; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.3); }
+
+    .hero { background: linear-gradient(125deg, #111827 0%, #1F2937 65%, #450A0A 100%); color: #fff; padding: 4.2rem 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
+    .tag { display: inline-block; background: rgba(220,38,38,0.22); border: 1px solid rgba(248,113,113,0.4); color: #FCA5A5; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); color: #fff; margin-bottom: 1rem; line-height: 1.15; }
+    .hero p { color: #D1D5DB; font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .hours-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 1.6rem; }
+    .hours-box h3 { color: #fff; margin-bottom: 1rem; }
+    .hours-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.93rem; color: #E5E7EB; }
+    .hours-row:last-child { border-bottom: none; }
+
+    section { padding: 4rem 0; }
+    .alt { background: var(--slate); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 0; }
+    .price-pill { display: inline-block; background: #FEF2F2; color: var(--red-dark); font-weight: 800; font-size: 0.84rem; padding: 0.25rem 0.65rem; border-radius: 6px; margin-bottom: 0.7rem; }
+
+    .booking-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1rem; }
+    .full { grid-column: 1 / -1; }
+    input, select { width: 100%; padding: 0.75rem 0.9rem; border: 1px solid #D1D5DB; border-radius: 8px; font-family: inherit; font-size: 0.94rem; }
+    .msg { color: #0F766E; font-weight: 700; font-size: 0.9rem; margin-top: 0.75rem; }
+
+    footer { background: var(--dark); color: #9CA3AF; padding: 2rem 0; text-align: center; font-size: 0.88rem; }
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .grid-2, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>Waitematā Web Demo:</strong> Auckland Auto Mechanic &amp; WOF Workshop Template</span>
+    <a href="../../index.html#work">← Back to Waitematā Web</a>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">ONEHUNGA <span>PRECISION AUTO</span></div>
+      <div style="display:flex; gap:0.75rem; align-items:center;">
+        <a href="#book" class="btn btn-ghost">Book WOF / Service</a>
+        <a href="tel:090000000" class="btn btn-red">Call (09) 000 0000</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">MTA Assured • All Makes &amp; Models</span>
+        <h1>Honest WOF checks, servicing &amp; mechanical repairs in Auckland.</h1>
+        <p>No surprise bills and no jargon. We inspect your vehicle thoroughly, call you with clear NZD pricing before any extra work starts, and get you safely back on the road.</p>
+        <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+          <a href="#book" class="btn btn-red">Book Your Car In</a>
+          <a href="#services" class="btn btn-ghost">View Services &amp; Pricing</a>
+        </div>
+      </div>
+      <div class="hours-box">
+        <h3>Workshop Hours &amp; Location</h3>
+        <div class="hours-row"><span>Monday – Friday</span><strong>7:30am – 5:00pm</strong></div>
+        <div class="hours-row"><span>Saturday</span><strong>8:30am – 1:00pm</strong></div>
+        <div class="hours-row"><span>Sunday</span><strong>Closed</strong></div>
+        <div class="hours-row"><span>Address</span><strong>Onehunga, Auckland 1061</strong></div>
+        <div class="hours-row"><span>Phone</span><strong>(09) 000 0000</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2>Workshop Services</h2>
+      <p style="color:var(--muted); margin-bottom:2rem;">Japanese, European, Korean &amp; Commercial light vehicles welcome.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="price-pill">WOF Inspections</span>
+          <h3>Warrant of Fitness</h3>
+          <p>Thorough, fair WOF inspections while you wait or drop off before work. On-site repairs available so you pass cleanly.</p>
+        </div>
+        <div class="card">
+          <span class="price-pill">Oil &amp; Filter</span>
+          <h3>Full Vehicle Servicing</h3>
+          <p>Quality oil, filter replacements, fluid top-ups, battery health test, and a full 40-point safety check.</p>
+        </div>
+        <div class="card">
+          <span class="price-pill">Diagnostics</span>
+          <h3>Brakes, Clutches &amp; Faults</h3>
+          <p>Engine warning light scan diagnostics, brake pads &amp; rotors, cambelts, suspension, and transmission servicing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="book">
+    <div class="container grid-2" style="align-items:center;">
+      <div>
+        <h2>Book Your WOF or Service Online</h2>
+        <p style="color:var(--muted);">Pop your registration plate and preferred day below. We’ll text or call to confirm your slot.</p>
+        <ul style="padding-left:1.2rem; color:var(--muted);">
+          <li>Convenient drop-off &amp; local shuttle options</li>
+          <li>Clear quotes before any repair work proceeds</li>
+          <li>Trusted by local Auckland commuters &amp; fleet owners</li>
+        </ul>
+      </div>
+      <div class="booking-box">
+        <h3>Quick Booking Request</h3>
+        <form class="form-grid" id="autoForm">
+          <input type="text" placeholder="Your name" required />
+          <input type="tel" placeholder="Phone number" required />
+          <input type="text" placeholder="Rego plate (e.g. ABC123)" required />
+          <select required>
+            <option value="">Service required...</option>
+            <option>WOF Inspection</option>
+            <option>Full Service + WOF</option>
+            <option>Brakes / Suspension</option>
+            <option>Warning Light / Diagnostics</option>
+          </select>
+          <input class="full" type="text" placeholder="Preferred day &amp; time (e.g. Thursday morning)" />
+          <button type="submit" class="btn btn-red full">Request Booking Slot</button>
+        </form>
+        <div class="msg" id="autoMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Onehunga Precision Auto (Demo Site) • Built by <a href="../../index.html" style="color:#5EEAD4; font-weight:700;">Waitematā Web</a>, Auckland NZ
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('autoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('autoMsg').textContent = 'Demo mode: In a real workshop site, this booking request lands straight in your workshop inbox!';
+      this.reset();
+    });
+  </script>
+</body>
+</html>

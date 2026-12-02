@@ -1,0 +1,6 @@
+# Keep private outreach scripts, draft emails, and client lead lists local only
+# so they are never exposed on your public GitHub Pages site or repository!
+business/
+leads/
+.DS_Store
+Thumbs.db
