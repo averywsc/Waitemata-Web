@@ -3,92 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harbourside Plumbing &amp; Gas | Auckland Master Plumbers (Demo)</title>
+  <title>Harbourside Plumbing and Gas | Auckland Tradie Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0B2545;
-      --blue: #0284C7;
-      --amber: #F59E0B;
-      --bg: #F8FAFC;
-      --ink: #0F172A;
-      --muted: #475569;
-      --border: #E2E8F0;
+      --bg: #F5F6F7;
+      --stone: #E7ECEE;
+      --navy: #142B3E;
+      --blue: #1C6E8C;
+      --muted: #525E66;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Inter', sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
-    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; margin-top: 0; color: var(--navy); letter-spacing: -0.02em; }
+    body { margin: 0; font-family: 'DM Sans', sans-serif; color: var(--navy); background: var(--bg); line-height: 1.6; }
+    h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; margin-top: 0; line-height: 1.08; }
+    h3 { font-family: 'DM Sans', sans-serif; font-weight: 600; margin-top: 0; }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1100px, 92%); margin: 0 auto; }
+    .container { width: min(1100px, 90%); margin: 0 auto; }
 
-    /* Demo Bar */
-    .demo-bar { background: #0B1F33; color: #CBD5E1; font-size: 0.84rem; padding: 0.55rem 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; align-items: center; }
-    .demo-bar a { color: #5EEAD4; font-weight: 700; text-decoration: underline; }
+    .demo-bar { background: #14181C; color: #D6D3CD; font-size: 0.84rem; padding: 0.65rem 1rem; display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; align-items: center; }
+    .demo-bar a { color: #FFFFFF; font-weight: 600; text-decoration: underline; }
 
-    /* Emergency strip */
-    .emergency { background: var(--amber); color: #1E293B; font-weight: 700; font-size: 0.88rem; text-align: center; padding: 0.5rem 1rem; }
-
-    /* Nav */
-    header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; gap: 1rem; flex-wrap: wrap; }
-    .logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--navy); display: flex; align-items: center; gap: 0.5rem; }
-    .logo-badge { background: var(--blue); color: #fff; padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.85rem; }
-    .nav-cta { display: flex; gap: 0.75rem; align-items: center; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.3rem; border-radius: 9px; font-weight: 700; font-size: 0.92rem; cursor: pointer; border: none; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-blue:hover { background: #0369A1; }
+    header { background: rgba(245, 246, 247, 0.94); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.72rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; }
     .btn-navy { background: var(--navy); color: #fff; }
-    .btn-outline { background: #fff; border: 1.5px solid #CBD5E1; color: var(--navy); }
+    .btn-soft { background: var(--stone); color: var(--navy); }
 
-    /* Hero */
-    .hero { background: linear-gradient(135deg, #0B2545 0%, #134E7A 100%); color: #fff; padding: 4.2rem 0; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
-    .pill { display: inline-block; background: rgba(255,255,255,0.14); color: #BAE6FD; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; }
-    .hero h1 { color: #fff; font-size: clamp(2rem, 4vw, 3.1rem); margin-bottom: 1rem; line-height: 1.15; }
-    .hero p { color: #E2E8F0; font-size: 1.05rem; margin-bottom: 1.6rem; max-width: 54ch; }
-    .hero-badges { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem; color: #BAE6FD; margin-top: 1.25rem; }
+    .hero { padding: 3.5rem 0 4.5rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    .kicker { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.11em; color: var(--blue); margin-bottom: 0.9rem; }
+    .hero h1 { font-size: clamp(2.8rem, 5.2vw, 4.3rem); margin-bottom: 1.1rem; }
+    .hero p { color: var(--muted); font-size: 1.04rem; margin: 0 0 1.65rem; }
 
-    /* Quote Form */
-    .quote-card { background: #fff; color: var(--ink); border-radius: 16px; padding: 1.75rem; box-shadow: 0 20px 45px rgba(0,0,0,0.22); }
-    .quote-card h3 { margin-bottom: 0.35rem; font-size: 1.25rem; }
-    .quote-card small { color: var(--muted); display: block; margin-bottom: 1.1rem; }
-    .form-grid { display: grid; gap: 0.8rem; }
-    input, select, textarea { width: 100%; padding: 0.72rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; font-family: inherit; font-size: 0.92rem; }
-    .form-msg { font-size: 0.88rem; color: #0F766E; font-weight: 600; margin-top: 0.5rem; }
+    .quote-card { background: #fff; border-radius: 18px; padding: 2rem; }
+    .quote-card p { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.1rem; }
+    .form-grid { display: grid; gap: 0.85rem; }
+    input, select, textarea { width: 100%; padding: 0.78rem 0.95rem; border: none; background: var(--bg); border-radius: 10px; font-family: inherit; font-size: 0.92rem; }
+    .form-msg { font-size: 0.88rem; color: var(--blue); font-weight: 600; margin-top: 0.5rem; }
 
-    /* Sections */
-    section { padding: 4rem 0; }
-    .alt { background: var(--bg); }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
-    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 0; }
-    .suburbs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
-    .suburbs span { background: #E0F2FE; color: #075985; font-weight: 600; font-size: 0.85rem; padding: 0.35rem 0.75rem; border-radius: 999px; }
-    .stars { color: #F59E0B; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    section { padding: 4.5rem 0; }
+    .alt { background: var(--stone); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .card { background: #fff; border-radius: 16px; padding: 1.8rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin: 0; }
 
-    footer { background: #071930; color: #94A3B8; padding: 2rem 0; text-align: center; font-size: 0.88rem; }
-    @media (max-width: 860px) {
-      .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+    .photo-placeholder {
+      background: #DCE4E8;
+      border-radius: 12px;
+      height: 150px;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      color: var(--navy);
     }
+    .photo-placeholder span { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 0.25rem; }
+    .photo-placeholder small { font-size: 0.82rem; color: var(--muted); }
+
+    .suburbs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .suburbs span { background: #fff; color: var(--navy); font-weight: 600; font-size: 0.88rem; padding: 0.45rem 0.95rem; border-radius: 999px; }
+
+    footer { background: var(--navy); color: #B8C7D1; padding: 2.2rem 0; text-align: center; font-size: 0.88rem; }
+    footer a { color: #fff; font-weight: 600; text-decoration: underline; }
+    @media (max-width: 860px) { .hero-grid, .grid-3 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <span><strong>Waitematā Web Demo:</strong> Auckland Tradie &amp; Plumbing Template</span>
-    <a href="../../index.html#work">← Back to Waitematā Web</a>
-  </div>
-  <div class="emergency">
-    24/7 Emergency Plumber Across Auckland — Same-Day Callouts • Call 021 000 0000
+    <span>Waitematā Web Demo: Auckland Plumber and Tradie Template</span>
+    <a href="../../index.html#work">Back to Waitematā Web</a>
   </div>
 
   <header>
     <div class="container nav">
-      <div class="logo"><span class="logo-badge">HP</span> Harbourside Plumbing &amp; Gas</div>
-      <div class="nav-cta">
-        <a href="#services" class="btn btn-outline">Services</a>
-        <a href="tel:0210000000" class="btn btn-blue">Call 021 000 0000</a>
+      <div class="brand">Harbourside Plumbing and Gas</div>
+      <div style="display:flex; gap:0.65rem;">
+        <a href="#services" class="btn btn-soft">Services</a>
+        <a href="tel:0210000000" class="btn btn-navy">Call 021 000 0000</a>
       </div>
     </div>
   </header>
@@ -96,36 +93,31 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="pill">NZ Certifying Plumbers &amp; Gasfitters</span>
-        <h1>Fast, reliable plumbing &amp; hot water repairs across Auckland.</h1>
-        <p>Burst pipe, cold shower, or blocked drain? Our local Auckland vans carry parts for most hot water cylinders and tapware so we fix it properly on the first visit.</p>
-        <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
-          <a href="tel:0210000000" class="btn btn-blue">Call Now: 021 000 0000</a>
-          <a href="#areas" class="btn btn-outline" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.4);">Check Your Suburb</a>
-        </div>
-        <div class="hero-badges">
-          <span>✓ Upfront NZD quotes</span>
-          <span>✓ Master Plumbers standard</span>
-          <span>✓ Clean &amp; tidy workmanship</span>
+        <div class="kicker">NZ Certifying Plumbers and Gasfitters</div>
+        <h1>Fast plumbing and hot water repairs across Auckland.</h1>
+        <p>Burst pipe, cold shower, or blocked drain? Our local Auckland vans stock common hot water and tapware parts so most jobs are sorted cleanly on the first visit.</p>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="tel:0210000000" class="btn btn-navy">Call 021 000 0000</a>
+          <a href="#areas" class="btn btn-soft">Auckland suburbs covered</a>
         </div>
       </div>
 
       <div class="quote-card">
-        <h3>Request a Fast Callback</h3>
-        <small>Tell us what’s going on and we’ll call or text within 30 mins.</small>
+        <h3>Request a fast callback</h3>
+        <p>Tell us what needs sorting and we will call or text within 30 minutes.</p>
         <form class="form-grid" id="demoForm">
           <input type="text" placeholder="Your name" required />
           <input type="tel" placeholder="Mobile number (e.g. 021...)" required />
           <select required>
-            <option value="">Select service needed...</option>
-            <option>Hot Water Cylinder Repair / Upgrade</option>
-            <option>Leaking Pipe / Tap / Toilet</option>
+            <option value="">Select service needed</option>
+            <option>Hot Water Cylinder Repair or Upgrade</option>
+            <option>Leaking Pipe, Tap or Toilet</option>
             <option>Blocked Drain</option>
-            <option>Gasfitting &amp; Infinity Hot Water</option>
-            <option>Bathroom / Kitchen Renovation</option>
+            <option>Gasfitting and Infinity Hot Water</option>
+            <option>Bathroom or Kitchen Renovation</option>
           </select>
-          <textarea rows="2" placeholder="Suburb &amp; quick note (e.g. Henderson — cylinder leaking)"></textarea>
-          <button type="submit" class="btn btn-navy">Get My Free Quote</button>
+          <textarea rows="2" placeholder="Suburb and quick note (e.g. Henderson, leaking cylinder)"></textarea>
+          <button type="submit" class="btn btn-navy">Get my free quote</button>
           <div class="form-msg" id="formMsg"></div>
         </form>
       </div>
@@ -134,20 +126,22 @@
 
   <section id="services">
     <div class="container">
-      <h2>Plumbing &amp; Gas Services</h2>
-      <p style="color:var(--muted); margin-bottom:2rem;">Residential maintenance, urgent repairs, and upgrades done right.</p>
+      <h2 style="font-size:clamp(2.2rem, 4vw, 3.1rem); margin-bottom:2rem;">Plumbing and gas services</h2>
       <div class="grid-3">
         <div class="card">
+          <div class="photo-placeholder"><span>Photo Placeholder</span><small>Hot water cylinder or van photo</small></div>
           <h3>Hot Water Cylinders</h3>
-          <p>Repairs, thermostat/element swaps, and upgrades from low-pressure tanks to mains pressure or Rinnai continuous gas.</p>
+          <p>Repairs, thermostat and element swaps, and upgrades from low pressure tanks to mains pressure or continuous gas.</p>
         </div>
         <div class="card">
-          <h3>Leaks, Taps &amp; Toilets</h3>
+          <div class="photo-placeholder"><span>Photo Placeholder</span><small>Completed tapware or kitchen job</small></div>
+          <h3>Leaks, Taps and Toilets</h3>
           <p>Fast leak detection, dripping mixers, running cisterns, outdoor hose taps, and water main repairs.</p>
         </div>
         <div class="card">
-          <h3>Blocked Drains &amp; Kitchens</h3>
-          <p>Sink, shower, and gully trap unblocking, waste disposal installs, and dishwasher/fridge water connections.</p>
+          <div class="photo-placeholder"><span>Photo Placeholder</span><small>Bathroom renovation or drainage job</small></div>
+          <h3>Drains and Renovations</h3>
+          <p>Sink and gully trap unblocking, waste disposal installs, and kitchen or bathroom plumbing fit outs.</p>
         </div>
       </div>
     </div>
@@ -155,8 +149,8 @@
 
   <section class="alt" id="areas">
     <div class="container">
-      <h2>Local Auckland Coverage</h2>
-      <p style="color:var(--muted);">No surprise travel surcharges across our core Auckland service zones:</p>
+      <h2 style="font-size:clamp(2.1rem, 3.8vw, 3rem); margin-bottom:0.5rem;">Local Auckland coverage</h2>
+      <p style="color:var(--muted); margin:0;">No surprise travel surcharges across our core Auckland service zones.</p>
       <div class="suburbs">
         <span>North Shore</span><span>Takapuna</span><span>Glenfield</span><span>Birkenhead</span>
         <span>Henderson</span><span>New Lynn</span><span>Te Atatū</span><span>Mount Eden</span>
@@ -165,39 +159,16 @@
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <h2>What Auckland Homeowners Say</h2>
-      <div class="grid-3" style="margin-top:1.5rem;">
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <p>“Hot water cylinder gave out on a Sunday morning in Glenfield. They arrived within two hours, explained the options clearly, and left the cupboard spotless.”</p>
-          <p style="margin-top:0.8rem; font-weight:700; color:var(--navy);">— Sarah T., North Shore</p>
-        </div>
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <p>“Turned up on time, fair price, no nonsense. Fixed our leaking laundry pipe and replaced two mixers in one visit. Now our go-to plumber.”</p>
-          <p style="margin-top:0.8rem; font-weight:700; color:var(--navy);">— Mark D., Te Atatū</p>
-        </div>
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <p>“Super easy to deal with via text. Quoted upfront before touching anything and stuck to the price.”</p>
-          <p style="margin-top:0.8rem; font-weight:700; color:var(--navy);">— Priya K., Mount Albert</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <footer>
     <div class="container">
-      Harbourside Plumbing &amp; Gas (Demo Site) • Built by <a href="../../index.html" style="color:#5EEAD4; font-weight:700;">Waitematā Web</a>, Auckland NZ
+      Harbourside Plumbing Demo Site, designed by <a href="../../index.html">Waitematā Web</a> in Auckland
     </div>
   </footer>
 
   <script>
     document.getElementById('demoForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      document.getElementById('formMsg').textContent = 'Demo mode: In your live site, this sends an instant email or SMS alert straight to your phone!';
+      document.getElementById('formMsg').textContent = 'Demo mode: On your live site, this sends an instant email or text notification straight to you.';
       this.reset();
     });
   </script>

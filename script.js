@@ -1,6 +1,5 @@
-// Waitematā Web — Interactive UI helpers
+// Waitematā Web interactive helpers
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile menu toggle
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
 
@@ -18,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // FAQ accordion
   document.querySelectorAll('.faq-q').forEach((button) => {
     button.addEventListener('click', () => {
       const item = button.closest('.faq-item');
@@ -28,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Copy email helper
   const copyBtn = document.getElementById('copyEmailBtn');
   const emailText = document.getElementById('contactEmail');
   const copyFeedback = document.getElementById('copyFeedback');
@@ -38,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const email = emailText.textContent.trim();
       try {
         await navigator.clipboard.writeText(email);
-        copyFeedback.textContent = 'Email copied — ready to paste!';
+        copyFeedback.textContent = 'Email copied to clipboard.';
       } catch {
         copyFeedback.textContent = 'Copy manually: ' + email;
       }
