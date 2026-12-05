@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sola Studio, Ponsonby Auckland | BIAB Nails, Lashes and Brows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F4;
+      --surface: #F2ECE6;
+      --card: #FFFFFF;
+      --ink: #1F1916;
+      --muted: #6A5D55;
+      --accent: #9F5C4A;
+      --accent-dark: #824737;
+      --soft-accent: #EFE2DC;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #EFEAE4;
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100svh;
+      background: var(--bg);
+      padding: 20px 18px 42px;
+      box-shadow: 0 24px 64px rgba(31, 25, 22, 0.08);
+    }
+    @media (max-width: 520px) {
+      body { background: var(--bg); }
+      .shell { box-shadow: none; padding: 16px 15px 38px; }
+    }
+
+    /* Profile Header */
+    .hero-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px 20px 22px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(31, 25, 22, 0.05);
+      margin-bottom: 16px;
+    }
+    .avatar-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 22px rgba(31, 25, 22, 0.14);
+    }
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .status-chip {
+      display: inline-block;
+      background: var(--soft-accent);
+      color: var(--accent-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.05;
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+    }
+    .tagline {
+      margin: 0 0 4px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .location {
+      margin: 0 0 18px;
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .cta-stack {
+      display: grid;
+      gap: 9px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: #342B26; }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .btn-soft {
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      padding: 11px 12px;
+    }
+    .btn-soft:hover { background: #E9DFD6; }
+
+    /* Section Headings */
+    .sec {
+      margin-top: 22px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 11px;
+      padding: 0 2px;
+    }
+    .sec-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .sec-head span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Portfolio Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+    }
+    .gal-col {
+      display: grid;
+      gap: 10px;
+    }
+    .gal-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .gal-item.tall { height: 244px; }
+    .gal-item.short { height: 117px; }
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .gal-item:hover img { transform: scale(1.04); }
+    .gal-cap {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(31, 25, 22, 0.74);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Service Menu */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .menu-list {
+      display: grid;
+      gap: 9px;
+    }
+    .svc-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(31, 25, 22, 0.04);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .svc-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(31, 25, 22, 0.08);
+    }
+    .svc-info strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .svc-info small {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .svc-meta {
+      text-align: right;
+      flex: none;
+    }
+    .svc-price {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .svc-dur {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Policies Accordion */
+    .faq-list {
+      display: grid;
+      gap: 8px;
+    }
+    .faq-item {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(31, 25, 22, 0.035);
+    }
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 15px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-icon {
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Reviews */
+    .reviews {
+      display: grid;
+      gap: 9px;
+    }
+    .rev-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px 15px;
+      box-shadow: 0 4px 14px rgba(31, 25, 22, 0.04);
+    }
+    .rev-stars {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+    .rev-card p {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .rev-card span {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Hours Card */
+    .hours-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-top: 22px;
+    }
+    .hours-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      margin: 0 0 10px;
+    }
+    .hour-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 4px 0;
+      color: var(--muted);
+    }
+    .hour-row strong { color: var(--ink); font-weight: 600; }
+
+    /* Footer Credit */
+    .foot {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .foot a {
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Booking Sheet Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 25, 22, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 468px;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 22px 20px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .modal-top h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      margin: 0;
+    }
+    .close-btn {
+      background: var(--surface);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .picked-box {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .field {
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #DFD6CE;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .confirm-msg {
+      display: none;
+      background: #E8F2EE;
+      color: #1A4E43;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero-card">
+      <div class="avatar-ring">
+        <img src="../../assets/beauty-1.jpg" alt="Glossy tortoiseshell and black BIAB manicure" />
+      </div>
+      <div class="status-chip">December Books Open</div>
+      <h1>Sola Studio</h1>
+      <p class="tagline">Structured BIAB Nails, Korean Lash Lifts and Brows</p>
+      <p class="location">Private Home Studio, Ponsonby, Auckland</p>
+      <div class="cta-stack">
+        <button type="button" class="btn btn-primary" id="heroBookBtn">Book an Appointment (Fresha)</button>
+        <div class="btn-row">
+          <a href="#services" class="btn btn-soft">View Price List</a>
+          <a href="#policies" class="btn btn-soft">Booking Policies</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-label="Recent studio work">
+      <div class="sec-head">
+        <h2>Recent Sets</h2>
+        <span>Tap any service to book</span>
+      </div>
+      <div class="gallery">
+        <div class="gal-item tall" data-pick="Tortoiseshell BIAB Set ($90, 75 min)">
+          <img src="../../assets/beauty-1.jpg" alt="Tortoiseshell and glossy black builder gel manicure" />
+          <span class="gal-cap">Tortoiseshell BIAB</span>
+        </div>
+        <div class="gal-col">
+          <div class="gal-item short" data-pick="Custom Gel Nail Art ($95, 75 min)">
+            <img src="../../assets/beauty-2.jpg" alt="Custom red French heart gel nail art" />
+            <span class="gal-cap">Custom Art</span>
+          </div>
+          <div class="gal-item short" data-pick="Private Studio Consultation ($0)">
+            <img src="../../assets/beauty-3.jpg" alt="Bright private beauty studio interior" />
+            <span class="gal-cap">The Studio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="services">
+      <div class="sec-head">
+        <h2>Service Menu</h2>
+        <span>All prices in NZD</span>
+      </div>
+      <div class="tabs" id="catTabs" role="tablist">
+        <button type="button" class="tab-btn active" data-cat="all">All</button>
+        <button type="button" class="tab-btn" data-cat="nails">BIAB and Gel</button>
+        <button type="button" class="tab-btn" data-cat="lashes">Lashes and Brows</button>
+        <button type="button" class="tab-btn" data-cat="addons">Add-Ons</button>
+      </div>
+      <div class="menu-list" id="menuList"></div>
+    </section>
+
+    <section class="sec" id="policies">
+      <div class="sec-head">
+        <h2>Studio Policies</h2>
+        <span>Before you book</span>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>Deposit and Confirmation</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            A $20 deposit secures your booking slot via Fresha or bank transfer and comes straight off your appointment total on the day. Exact Ponsonby studio address is texted 24 hours before your visit.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Rescheduling and Late Arrivals</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            Please give at least 24 hours notice to move your slot so your deposit transfers freely. Arrivals more than 15 minutes late may need a simplified plain gel set so the next client is not kept waiting.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Foreign Removals and Infills</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            Please add a Foreign Removal to your booking if you are arriving with another salon's BIAB or acrylic on. Clean natural nails give you 3 to 4 weeks of retention.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2>Client Reviews</h2>
+        <span>5.0 Stars on Google</span>
+      </div>
+      <div class="reviews">
+        <article class="rev-card">
+          <div class="rev-stars">5.0 STARS</div>
+          <p>"Best BIAB retention I have had in Auckland. Nearly four weeks in and zero lifting, plus the cutest private studio vibe."</p>
+          <span>Hannah M., Grey Lynn</span>
+        </article>
+        <article class="rev-card">
+          <div class="rev-stars">5.0 STARS</div>
+          <p>"So easy to check prices and book straight from her Instagram bio without hunting through twenty story highlights."</p>
+          <span>Chloe T., Ponsonby</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="hours-card">
+      <h3>Studio Hours</h3>
+      <div class="hour-row"><span>Tuesday to Friday</span><strong>9:30 am to 7:00 pm</strong></div>
+      <div class="hour-row"><span>Saturday</span><strong>9:00 am to 4:00 pm</strong></div>
+      <div class="hour-row"><span>Sunday and Monday</span><strong>Closed</strong></div>
+    </section>
+
+    <footer class="foot">
+      Demo bio mini-site built by <a href="../../index.html">Waitematā Web</a>
+    </footer>
+  </main>
+
+  <div class="modal-bg" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3 id="modalTitle">Book Your Slot</h3>
+        <button type="button" class="close-btn" id="closeModal" aria-label="Close">x</button>
+      </div>
+      <div class="picked-box" id="pickedService">Selected: Structured BIAB Overlay ($75, 60 min)</div>
+      <form id="bookForm">
+        <div class="field">
+          <label for="clientName">Your Name</label>
+          <input type="text" id="clientName" placeholder="e.g. Sophie" required />
+        </div>
+        <div class="field">
+          <label for="clientTime">Preferred Day / Time</label>
+          <select id="clientTime">
+            <option>Thu 11:00 am</option>
+            <option>Thu 5:30 pm (Late Night)</option>
+            <option>Fri 1:30 pm</option>
+            <option>Sat 10:00 am</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Confirm Demo Booking Request</button>
+        <div class="confirm-msg" id="confirmMsg">
+          Demo request received! On your live site, this button links straight into your existing Fresha, Timely, or Instagram DM booking flow.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const services = [
+      { cat: 'nails', name: 'Structured BIAB Overlay', desc: 'Russian cuticle tidy, builder gel strength and glossy finish', price: '$75', dur: '60 min' },
+      { cat: 'nails', name: 'BIAB Infill (3 to 4 Weeks)', desc: 'Rebalance, fresh colour or sheer milky nude', price: '$65', dur: '60 min' },
+      { cat: 'nails', name: 'Soft Gel-X Extensions', desc: 'Custom length and shape with solid gel colour', price: '$95', dur: '75 min' },
+      { cat: 'nails', name: 'Tier 2 Nail Art Set', desc: 'Tortoiseshell, French tips, chrome or blooming gel', price: '$90', dur: '75 min' },
+      { cat: 'lashes', name: 'Korean Keratin Lash Lift', desc: 'Gentle lash lift, black tint and nourishing peptide mask', price: '$85', dur: '50 min' },
+      { cat: 'lashes', name: 'Brow Lamination, Shape and Tint', desc: 'Fluffy sculpted brows with custom hybrid dye', price: '$70', dur: '45 min' },
+      { cat: 'addons', name: 'Foreign Gel Removal', desc: 'Safe e-file soak off prior to a fresh BIAB set', price: '$20', dur: '20 min' },
+      { cat: 'addons', name: '3D Chrome or Charm Accent', desc: 'Per pair of feature nails', price: '$15', dur: '15 min' }
+    ];
+
+    const menuList = document.getElementById('menuList');
+    const modal = document.getElementById('bookModal');
+    const pickedEl = document.getElementById('pickedService');
+    const confirmMsg = document.getElementById('confirmMsg');
+
+    function openBooking(label) {
+      pickedEl.textContent = 'Selected: ' + label;
+      confirmMsg.style.display = 'none';
+      modal.classList.add('open');
+    }
+
+    function renderServices(filter) {
+      const items = filter === 'all' ? services : services.filter(s => s.cat === filter);
+      menuList.innerHTML = items.map(s => `
+        <div class="svc-card" data-label="${s.name} (${s.price}, ${s.dur})">
+          <div class="svc-info">
+            <strong>${s.name}</strong>
+            <small>${s.desc}</small>
+          </div>
+          <div class="svc-meta">
+            <span class="svc-price">${s.price}</span>
+            <span class="svc-dur">${s.dur}</span>
+          </div>
+        </div>
+      `).join('');
+      menuList.querySelectorAll('.svc-card').forEach(card => {
+        card.addEventListener('click', () => openBooking(card.dataset.label));
+      });
+    }
+
+    document.querySelectorAll('#catTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderServices(btn.dataset.cat);
+      });
+    });
+
+    document.querySelectorAll('.gal-item').forEach(item => {
+      item.addEventListener('click', () => openBooking(item.dataset.pick));
+    });
+
+    document.getElementById('heroBookBtn').addEventListener('click', () => {
+      openBooking('Structured BIAB Overlay ($75, 60 min)');
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.getElementById('bookForm').addEventListener('submit', e => {
+      e.preventDefault();
+      confirmMsg.style.display = 'block';
+    });
+
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.closest('.faq-item');
+        item.classList.toggle('open');
+      });
+    });
+
+    renderServices('all');
+  </script>
+</body>
+</html>
